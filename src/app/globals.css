@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --ink: #303b34;
+  --secondary-ink: #545d50;
+  --line: #d3c8b3;
+  --page: #f4f0e6;
+  --technical-font: "JetBrains Mono Variable", "Courier New", monospace;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--page);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+a:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid #496445;
+  outline-offset: 4px;
+}
+
+.workshop-shell {
+  width: min(calc(100% - 5.5rem), 1410px);
+}
+
+.workshop-header {
+  min-height: 5.35rem;
+  gap: 1rem;
+}
+
+.wordmark {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 720;
+  letter-spacing: -.02em;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.tagline {
+  margin: .23rem 0 0;
+  color: var(--secondary-ink);
+  font: 400 .75rem/1.15 var(--technical-font);
+}
+
+.github-link {
+  min-height: 2.75rem;
+  padding: .55rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  font-size: .87rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.github-link:hover {
+  background: #e9e5d8;
+  border-color: #a99f87;
+}
+
+.workshop-figure {
+  margin: 0;
+}
+
+.scene-frame {
+  padding: .35rem;
+  border: 1px solid #cec3ad;
+  border-radius: .8rem;
+  background: #e9e3d4;
+  box-shadow: 0 9px 25px #51473115;
+}
+
+.scene-viewport {
+  border-radius: .49rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-color: #8c8974 #e9e3d4;
+  scrollbar-width: thin;
+  background: #d9d2c2;
+}
+
+.scene-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 900px;
+}
+
+.fixture-label {
+  fill: #4b594d;
+  font: 620 15px var(--technical-font);
+  letter-spacing: 1.7px;
+}
+
+.diagram-label, .monitor-title {
+  fill: #40594f;
+  font: 550 12px var(--technical-font);
+  letter-spacing: .65px;
+}
+
+.note-text {
+  fill: #52472f;
+  font: italic 10px var(--font-geist-sans), sans-serif;
+  font-weight: 560;
+}
+
+.pan-hint {
+  display: none;
+  margin: 0 0 .55rem;
+  color: var(--secondary-ink);
+  font-size: .87rem;
+}
+
+.workshop-caption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  padding: .85rem .15rem 1.15rem;
+  font-size: .875rem;
+}
+
+.owner-name {
+  font-weight: 670;
+}
+
+.owner-role {
+  color: var(--secondary-ink);
+}
+
+@media (min-width: 980px) and (min-height: 680px) {
+  .workshop-shell {
+    max-width: clamp(920px, calc((100svh - 8.6rem) * 12 / 7), 1410px);
+  }
+}
+
+@media (max-width: 1002px) {
+  .pan-hint {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .workshop-shell {
+    width: calc(100% - 2rem);
+  }
+
+  .workshop-header {
+    min-height: 4.8rem;
+  }
+
+  .wordmark {
+    font-size: 1.15rem;
+  }
+
+  .github-link {
+    padding-inline: .55rem;
+  }
+}
