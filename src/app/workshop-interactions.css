@@ -126,7 +126,7 @@
 .sort-board-bar[data-highlight="swap"] rect { fill: #e9a087; }
 .sort-board-bar[data-highlight="sorted"] rect { fill: #80bf97; }
 .sort-board-actions { display: grid; height: 100%; grid-template-columns: 1.15fr .85fr 1fr; gap: 6px; }
-.sort-board-actions button {
+.sort-board-actions button, .board-tools button {
   border: 1px solid #a6b196;
   border-radius: 4px;
   background: #485a4b;
@@ -136,8 +136,8 @@
   touch-action: manipulation;
 }
 .sort-board-actions button.sort-run { background: #e6c788; color: #292f26; border-color: #f2dbab; }
-.sort-board-actions button:enabled:hover { filter: brightness(1.15); }
-.sort-board-actions button:focus-visible { outline: 2px solid #f5e8bf; outline-offset: -3px; }
+.sort-board-actions button:enabled:hover, .board-tools button:enabled:hover { filter: brightness(1.15); }
+.sort-board-actions button:focus-visible, .board-tools button:focus-visible { outline: 2px solid #f5e8bf; outline-offset: -3px; }
 .sort-board-actions button:disabled { opacity: .52; cursor: default; }
 .computer-sticky text { fill: #493f2e; font-size: 10px; font-weight: 650; }
 .avatar-hi {
@@ -153,14 +153,14 @@
 }
 .avatar-hi:is(:hover, [aria-expanded="true"]) { background: #e7dbb4; }
 .avatar-intro {
-  padding: 9px 11px;
+  padding: 13px 15px;
   border: 1.5px solid #a99a71;
   border-radius: 10px;
   background: #f6eed5;
   color: #373d32;
-  font: 500 13px/1.4 var(--font-geist-sans), sans-serif;
+  font: 500 15px/1.45 var(--font-geist-sans), sans-serif;
 }
-.avatar-intro strong { font-size: 15px; }
+.avatar-intro strong { font-size: 18px; }
 .avatar-intro p { margin: .23em 0 0; }
 [data-motion="idle"] .avatar-upper-body {
   transform-origin: 0 45px;
@@ -211,25 +211,6 @@
   gap: 8px;
   height: 100%;
 }
-
-.board-tools button {
-  cursor: pointer;
-  touch-action: manipulation;
-  border: 1px solid #b9baa8;
-  border-radius: 5px;
-  color: #40594f;
-  background: #e4e3d5;
-  font: 680 12px var(--technical-font);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.board-tools button:is(:hover, [aria-pressed="true"]) {
-  border-color: #7b9279;
-  background: #d2ddca;
-}
-
-.board-tools button:focus-visible { outline: 2px solid #496445; outline-offset: -3px; }
 
 .board-note-text, .board-note-input {
   font: 620 15px var(--font-geist-sans), Arial, sans-serif;

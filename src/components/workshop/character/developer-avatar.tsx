@@ -107,10 +107,11 @@ export function DeveloperAvatar({ appearance = avatarAppearance }: { appearance?
           <button className="avatar-hi" type="button" aria-label="Hi, meet Swaraj" aria-expanded={showIntro && lounge} onClick={toggleIntro}>Hi!</button>
         </foreignObject>}
         {atRest && showIntro && lounge && !sipping && (
-          <foreignObject x="-116" y="-294" width="232" height="113" pointerEvents="none">
+          <foreignObject x="-160" y="-323" width="320" height="145" pointerEvents="none">
             <div className="avatar-intro" role="status">
               <strong>Hi, I’m {profile.name}.</strong>
-              <p>I study AI and Data Science at {profile.education.school} and build backend services with Go and Java. I also work on computer vision for satellite imagery.</p>
+              <p>I’m a final-year AI & Data Science engineering student and a passionate backend developer 
+                Beyond code, I'm a curious explorer, a hiking enthusiast</p>
             </div>
           </foreignObject>
         )}

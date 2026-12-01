@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { priorStickyDefaults, stickyNotes } from "../../../config/notes";
+import { priorStickyDefaults, previousStickyDefaults, stickyNotes } from "../../../config/notes";
 import type { AvatarGesture } from "../../../config/avatar";
 import type { StationId } from "../../../config/stations";
 import { useChairMotion } from "./chair-motion";
@@ -50,7 +50,8 @@ function useWorkshopState() {
           notebook: typeof parsed.notebook === "string" ? parsed.notebook.slice(0, 2400) : "",
           sticky: noteDefaults.map((fallback, index) => {
             const saved = parsed.sticky?.[index];
-            return typeof saved === "string" && (current !== null || saved !== priorStickyDefaults[index]) ? saved.slice(0, 120) : fallback;
+            const isPreviousDefault = saved === priorStickyDefaults[index] || saved === previousStickyDefaults[index];
+            return typeof saved === "string" && !isPreviousDefault ? saved.slice(0, 120) : fallback;
           }),
         });
       }

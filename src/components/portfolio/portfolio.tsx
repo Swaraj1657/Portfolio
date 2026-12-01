@@ -3,6 +3,8 @@ import Link from "next/link";
 import { certificates, internshipLetters } from "../../config/credentials";
 import { profile } from "../../config/profile";
 import { AvatarHead } from "../workshop/character/avatar-head";
+import { ContactCharacter } from "./contact-character";
+import { ContactForm } from "./contact-form";
 import { ContactLinks } from "./contact-links";
 import { PortfolioArt } from "./portfolio-art";
 import { ProjectGallery } from "./project-gallery";
@@ -117,11 +119,19 @@ export function Portfolio() {
           </section>
 
           <section id="contact" className="archive-contact" aria-labelledby="contact-heading">
-            <div>
-              <h3 id="contact-heading">Contact</h3>
-              <p>Reach me by email, phone, GitHub, or LinkedIn.</p>
+            <div className="contact-character-side">
+              <ContactCharacter />
+              <p className="contact-caption">Any questions? Let’s talk.</p>
             </div>
-            <ContactLinks />
+            <div className="contact-content">
+              <header className="contact-heading">
+                <p className="portfolio-kicker">Open to opportunities</p>
+                <h3 id="contact-heading">Let’s talk</h3>
+                <p>Reach out about work, projects, or anything you’d like to discuss.</p>
+              </header>
+              <ContactLinks />
+              <ContactForm />
+            </div>
           </section>
         </div>
       </div>

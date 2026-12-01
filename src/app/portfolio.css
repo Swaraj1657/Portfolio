@@ -180,21 +180,34 @@
 .archive-education p { margin-top: .4rem; }
 
 .archive-contact {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(12rem, .65fr) minmax(0, 1.35fr);
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
   padding: clamp(1.15rem, 3.7vw, 3.3rem);
-  color: #eee8d4;
-  background: #3c493e;
+  color: #303b34;
+  background: #e8e2d4;
 }
 
-.archive-contact h3 { margin-bottom: .5rem; color: #f3edda; }
-.archive-contact .portfolio-actions { margin: 0; }
-.archive-contact .portfolio-text-link { color: #e4ead0; }
-.archive-contact .portfolio-primary { color: #27372d; background: #dce4c8; }
-.archive-contact .portfolio-primary:hover { background: #f3edd6; }
+.contact-character-side { display: grid; justify-items: center; align-self: stretch; }
+.contact-character { display: block; width: min(100%, 15rem); height: auto; overflow: visible; }
+.contact-caption { align-self: start; max-width: 18rem; margin-top: -.5rem; padding: .65rem .9rem; border: 1px solid #8b7557; border-radius: .45rem; background: #f5eedc; text-align: center; }
+.contact-heading { margin-bottom: 1rem; }
+.contact-heading .portfolio-kicker { margin-bottom: .4rem; }
+.contact-heading h3 { margin-bottom: .5rem; }
+.contact-heading > p:last-child { color: var(--secondary-ink); }
+.contact-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin: 0 0 1.1rem; }
+.contact-link { display: inline-flex; align-items: center; justify-content: center; min-height: 2.7rem; padding: .55rem .9rem; border: 1px solid #c0b49c; border-radius: .38rem; background: #ede7d8; color: var(--ink); font-weight: 640; text-decoration: none; transition: background 120ms ease, border-color 120ms ease; }
+.contact-link:hover { border-color: #a68f71; background: #e0dac8; }
+.contact-form { display: grid; gap: .85rem; padding: clamp(.9rem, 2vw, 1.35rem); border: 1px solid #b8ad96; border-top: 4px solid #6e8267; border-radius: .45rem; background: #eadeca; box-shadow: 4px 4px 0 #c6b99f; }
+.contact-form label { display: grid; gap: .4rem; color: #3f4b41; font: 620 .76rem/1.35 var(--technical-font); letter-spacing: .045em; text-transform: uppercase; }
+.contact-form input, .contact-form textarea { box-sizing: border-box; width: 100%; border: 1px solid #78846f; border-bottom-width: 2px; border-radius: .28rem; padding: .65rem .75rem; background: #f3eee1; color: #303b34; font: 500 .95rem/1.45 var(--font-geist-sans), sans-serif; }
+.contact-form input { min-height: 2.85rem; }
+.contact-form textarea { min-height: 8rem; resize: vertical; }
+.contact-form input:focus-visible, .contact-form textarea:focus-visible { outline: 2px solid #526c57; outline-offset: 1px; }
+.contact-submit { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; width: fit-content; min-height: 2.75rem; padding: .55rem 1rem; border: 1px solid #293f32; border-radius: .38rem; box-shadow: 3px 3px 0 #8e8067; background: #3c5246; color: #faf7ec; font-weight: 680; cursor: pointer; }
+.contact-submit:hover { background: #293f32; }
+.contact-form-hint { color: #626456; font-size: .8rem; }
 
 .portfolio-tags, .portfolio-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .42rem; }
 .portfolio-tags li { padding: .27rem .48rem; border: 1px solid #c3b99e; border-radius: .27rem; background: #f3ecda; color: #445346; font: 550 .75rem/1.35 var(--technical-font); }
@@ -249,4 +262,6 @@
   .case-study[data-art] .case-art { order: -1; }
   .case-art { min-height: 9rem; }
   .archive-toolbox { grid-template-columns: minmax(0, 1fr); }
+  .archive-contact { grid-template-columns: minmax(0, 1fr); }
+  .contact-character { width: min(100%, 11rem); }
 }

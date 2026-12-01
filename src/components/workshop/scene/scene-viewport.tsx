@@ -24,7 +24,7 @@ export function SceneViewport({ children }: { children: ReactNode }) {
 
       // The height-fitted SVG centers its viewBox and leaves equal wall space on either side.
       const sideSpace = overflow > 0 ? 0 : Math.max(0, (width / height * room.height - room.width) / 2);
-      const spread = Math.round(sideSpace * .8);
+      const spread = Math.round(sideSpace * .45);
       viewport.style.setProperty("--station-spread", `${spread}px`);
       updateChairLayout(spread);
     };

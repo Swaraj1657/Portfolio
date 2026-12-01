@@ -37,20 +37,24 @@ export function WorkshopScene() {
       <WoodenFloor id={id} />
       <rect className="room-ambience" {...roomBackdrop} height={room.height} pointerEvents="none" />
       <g className="scene-spread-left">
-        <Window id={id} />
-        <StationLink fixture="rack" station="rack" href="#projects" label="Visit the project rack"><ServerRack /></StationLink>
+        <g transform="scale(1.1)">
+          <Window id={id} />
+          <StationLink fixture="rack" station="rack" href="#projects" label="Visit the project rack"><ServerRack /></StationLink>
+        </g>
       </g>
       <WallClock />
       <DeveloperBoard />
       <StickyNotes />
       <g className="scene-spread-plant"><Plant /></g>
       <g className="scene-spread-right">
-        <StationLink fixture="trophies" station="achievements" href="#achievements" label="Visit the trophy shelf"><TrophyShelf /></StationLink>
-        <StationLink fixture="satellite" station="research" href="#research" label="Visit the research lab"><SatelliteDisplay /></StationLink>
-        <SideShelf />
-        <StationLink fixture="telephone" station="contact" href="#contact" label="Visit the telephone"><Telephone /></StationLink>
-        <StationLink fixture="toolbox" station="skills" href="#skills" label="Visit the toolbox"><Toolbox /></StationLink>
-        <SmallBookshelf />
+        <g transform={`translate(${room.width} 0) scale(1.1) translate(${-room.width} 0)`}>
+          <StationLink fixture="trophies" station="achievements" href="#achievements" label="Visit the trophy shelf"><TrophyShelf /></StationLink>
+          <StationLink fixture="satellite" station="research" href="#research" label="Visit the research lab"><SatelliteDisplay /></StationLink>
+          <SideShelf />
+          <StationLink fixture="telephone" station="contact" href="#contact" label="Visit the telephone"><Telephone /></StationLink>
+          <StationLink fixture="toolbox" station="skills" href="#skills" label="Visit the toolbox"><Toolbox /></StationLink>
+          <SmallBookshelf />
+        </g>
       </g>
       <Workstation id={id} />
       <TrekkingBackpack />
