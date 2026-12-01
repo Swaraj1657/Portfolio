@@ -102,11 +102,24 @@
 
 [data-motion="typing"] [data-layer="right-forearm"] { animation-delay: -.38s; }
 [data-motion="pushing"] .avatar-legs-motion { animation: avatar-push .25s ease-out; }
-[data-motion="rolling"] [data-layer="wheels"] rect {
+:is([data-motion="rolling"], [data-motion="dragging"]) .caster-wheel {
   transform-box: fill-box;
   transform-origin: center;
   animation: avatar-wheel .52s linear infinite;
 }
+
+.chair-grip { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; border: 1px solid transparent; border-radius: 20px; }
+.chair-grip:active { cursor: grabbing; }
+.chair-grip:focus-visible { outline: 2px dashed #82612f; outline-offset: -4px; }
+.blank-note { color: #5f614a; opacity: .88; }
+.board-project-link rect { fill: #e5ecd9; stroke: #8aa088; }
+.board-project-link:is(:hover, :focus-visible) rect { fill: #cedcbd; stroke: #526b54; }
+.board-diagram-caption { fill: #50695e; font: 540 10px var(--font-geist-sans), sans-serif; }
+.coffee-lift { transform-box: fill-box; transform-origin: center; animation: lift-mug 2.45s ease-in-out both; }
+.coffee-arm { transform-origin: 64px 24px; animation: lift-arm 2.45s ease-in-out both; }
+.coffee-joke { padding: 6px 9px; border: 1.5px solid #ae9c73; border-radius: 7px; background: #f6eed5; color: #4d4b3d; font: 610 12px/1.3 var(--font-geist-sans), sans-serif; text-align: center; }
+@keyframes lift-mug { 0%, 13%, 88%, 100% { transform: none; } 36%, 64% { transform: translate(-38px, -14px) rotate(-12deg); } }
+@keyframes lift-arm { 0%, 100% { opacity: .35; transform: none; } 13%, 88% { opacity: 1; transform: none; } 36%, 64% { opacity: 1; transform: translateY(-11px) rotate(-27deg); } }
 
 @keyframes avatar-typing { to { transform: translateY(2px); } }
 @keyframes avatar-push { 50% { transform: translateY(7px) scaleX(1.025); } }
@@ -172,9 +185,11 @@
   animation-play-state: paused;
 }
 
-.scene-viewport[data-paused] [data-motion] * { animation-play-state: paused; }
+.scene-viewport[data-paused] :is([data-motion] *, .coffee-lift) { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
   .room-ambience, .window-sky-tone, .window-celestial, .window-sash, .lamp-beam, .monitor-halo { transition: none; }
   .window-rain, .coffee-steam, .plant-flower, .avatar-turn, .scene-art [data-motion] * { animation: none; }
+  .coffee-lift { animation: none; transform: translate(-38px, -14px) rotate(-12deg); }
+  .coffee-arm { transform: translateY(-11px) rotate(-27deg); }
 }

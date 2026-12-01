@@ -4,18 +4,19 @@ import { gsap } from "gsap";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { avatarPoses, type AvatarPose } from "../../../config/avatar";
 import { room } from "../../../config/scene";
-import { frontTravelY, stations, type StationId } from "../../../config/stations";
+import { frontTravelY, stationEntries, stations, type StationId } from "../../../config/stations";
 
-type ChairState = "typing" | "idle" | "turning" | "pushing" | "rolling" | "arriving";
+type ChairState = "typing" | "idle" | "turning" | "pushing" | "rolling" | "arriving" | "dragging";
 type Position = { x: number; y: number };
 
 const [homeX, homeY] = room.fixtures.avatar;
 
 export function useChairMotion(viewport: RefObject<HTMLDivElement | null>) {
   const chairRef = useRef<SVGGElement>(null);
+  const interacted = useRef(false);
   const position = useRef<Position>({ x: homeX, y: homeY });
   const active = useRef<{ destination: StationId; timeline: gsap.core.Timeline; complete: () => void; after?: () => void } | null>(null);
-  const [station, setStation] = useState<StationId>("desk");
+  const [station, setStation] = useState<StationId | null>("desk");
   const [destination, setDestination] = useState<StationId | null>(null);
   const [motion, setMotion] = useState<ChairState>("typing");
   const [pose, setPose] = useState<AvatarPose>("back");
@@ -33,6 +34,7 @@ export function useChairMotion(viewport: RefObject<HTMLDivElement | null>) {
   }
 
   function travel(next: StationId, after?: () => void) {
+    interacted.current = true;
     if (active.current?.destination === next) {
       active.current.after = after;
       return;
@@ -105,6 +107,35 @@ export function useChairMotion(viewport: RefObject<HTMLDivElement | null>) {
     trip?.complete();
   }
 
+  function beginDrag() {
+    interacted.current = true;
+    active.current?.timeline.kill();
+    active.current = null;
+    setDestination(null);
+    setStation(null);
+    setMotion("dragging");
+    return position.current.x;
+  }
+
+  function dragTo(x: number) {
+    const clamped = Math.max(116, Math.min(room.width - 116, x));
+    if (Math.abs(clamped - position.current.x) >= 1) setPose(clamped > position.current.x ? "right" : "left");
+    moveChair({ x: clamped, y: frontTravelY });
+  }
+
+  function settleDrag() {
+    const releaseX = position.current.x;
+    const closest = stationEntries.reduce((best, entry) => (
+      Math.abs(entry[1].x - releaseX) < Math.abs(best[1].x - releaseX) ? entry : best
+    ));
+    if (Math.abs(closest[1].x - releaseX) <= 47) {
+      travel(closest[0]);
+    } else {
+      setPose("front");
+      setMotion("idle");
+    }
+  }
+
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const reduceMotion = () => { if (media.matches) skip(); };
@@ -120,12 +151,28 @@ export function useChairMotion(viewport: RefObject<HTMLDivElement | null>) {
     };
   }, []);
 
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem("workshop.portrait-seen")) return;
+    } catch { /* the first view still works without session storage */ }
+
+    const timer = window.setTimeout(() => {
+      if (interacted.current || document.hidden) return;
+      setPose("front");
+      setMotion("idle");
+      try { sessionStorage.setItem("workshop.portrait-seen", "1"); } catch { /* optional preference */ }
+    }, 1050);
+
+    return () => window.clearTimeout(timer);
+  }, []);
+
   function swivel() {
+    interacted.current = true;
     if (active.current) return;
     const next = avatarPoses[(avatarPoses.indexOf(pose) + 1) % avatarPoses.length];
     setPose(next);
     setMotion(station === "desk" && next === "back" ? "typing" : "idle");
   }
 
-  return { chairRef, station, destination, motion, pose, travel, skip, swivel };
+  return { chairRef, station, destination, motion, pose, travel, skip, swivel, beginDrag, dragTo, settleDrag };
 }

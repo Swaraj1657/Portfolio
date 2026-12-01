@@ -3,6 +3,7 @@ import { room } from "../../../config/scene";
 import { profile } from "../../../config/profile";
 import { DeveloperAvatar } from "../character/developer-avatar";
 import { ArchitectureBoard } from "../objects/architecture-board";
+import { CoffeeMug } from "../objects/coffee-mug";
 import { StickyNotes } from "../objects/sticky-notes";
 import {
   SatelliteDisplay, SideShelf, SmallBookshelf, Telephone, Toolbox, TrekkingBackpack, TrophyShelf,
@@ -50,6 +51,7 @@ export function WorkshopScene() {
       <Workstation id={id} />
       <TrekkingBackpack />
       <DeveloperAvatar />
+      <CoffeeMug />
     </svg>
   );
 }

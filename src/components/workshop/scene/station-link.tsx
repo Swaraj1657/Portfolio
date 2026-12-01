@@ -12,7 +12,7 @@ export function StationLink({ fixture, station, href, label, children }: { fixtu
     <a className="scene-link" href={href} aria-label={label} data-station-selected={chair.destination === station || (chair.destination === null && chair.station === station && station !== "desk")} onClick={(event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      requestStation(station, fixture === "monitor");
+      requestStation(station, fixture === "monitor" ? "computer" : fixture === "telephone" ? "contact" : { section: href });
     }}>
       <title>{label}</title>
       {children}

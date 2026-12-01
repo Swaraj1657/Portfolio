@@ -18,8 +18,9 @@ export const stations = {
   skills: { label: "Toolbox", x: 1137, y: 614, pose: "right", href: "#skills" },
   achievements: { label: "Trophy shelf", x: 1195, y: 614, pose: "right", href: "#achievements" },
   contact: { label: "Telephone", x: 1280, y: 614, pose: "right", href: "#contact" },
+  coffee: { label: "Coffee mug", x: 873, y: 612, pose: "right" },
 } as const satisfies Record<string, Station>;
 
 export type StationId = keyof typeof stations;
-export const stationEntries = Object.entries<Station>(stations) as [StationId, Station][];
+export const stationEntries = (Object.entries<Station>(stations) as [StationId, Station][]).filter(([id]) => id !== "coffee");
 export const frontTravelY = 625;

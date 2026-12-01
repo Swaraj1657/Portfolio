@@ -36,7 +36,7 @@ export default function Home() {
       </header>
       <main>
         <WorkshopProvider>
-          <figure aria-label="Workshop introduction" className="workshop-figure">
+          <figure id="workshop" aria-label="Workshop introduction" className="workshop-figure">
             <p className="pan-hint">Swipe to explore the room.</p>
             <div className="scene-frame">
               <SceneViewport>

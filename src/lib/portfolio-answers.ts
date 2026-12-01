@@ -1,44 +1,66 @@
 import { profile } from "../config/profile";
+import { projects } from "../config/projects";
 
 export type AnswerSource = { title: string; href: string };
-type Entry = AnswerSource & { text: string; terms: string[] };
+type Entry = AnswerSource & { text: string; short?: string; terms: string[]; aliases?: string[]; related?: AnswerSource[] };
 export type PortfolioAnswer = { text: string; sources: AnswerSource[]; mode: "lookup" | "model" };
+export type ChatMessage = { role: "user" | "assistant"; content: string };
+export type ChatEvent = { type: "delta"; text: string } | { type: "done"; answer: PortfolioAnswer };
 
-const { featuredProject, experience, education, research } = profile;
+const { experience, education, research } = profile;
+const projectNames = projects.map(({ name }) => name).join(", ");
+const projectTerms: Record<string, string[]> = {
+  skylock: ["cloud storage", "upload", "uploads", "chunked", "chunks", "folders", "filechannel", "file sharing", "self-hosted"],
+  hersafezone: ["sos", "personal safety", "location sharing", "incident map", "her safe zone"],
+  desert: ["off-road", "terrain", "segformer", "deeplabv3", "desertseg"],
+  medisafe: ["medisafe1.1", "medi safe", "medication", "medicine", "reminders", "alpha coders", "inventory"],
+  certverify: ["cert verify", "commit chill", "ieee arcnae", "ocr", "document extraction", "recruiter portal", "vision"],
+  complynt: ["complaint", "complaints", "dashboard", "case management", "complaint queue", "customer portal"],
+};
+
+const about: Entry = {
+  title: "About Swaraj", href: "#portfolio",
+  text: `${profile.name} is a ${profile.role} studying ${education.degree} at ${education.school}, with expected graduation in ${education.graduation}. He completed a six-month backend internship at ${experience.employer} using Go and microservices. His work spans backend systems, Flutter apps, and applied AI. Selected projects include ${projectNames}. His research includes SAR image colorization and semantic segmentation.`,
+  terms: ["about", "bio", "background", "profile", "introduction", "introduce", "overview"],
+  related: [{ title: "Experience", href: "#experience" }, { title: "Selected projects", href: "#projects" }, { title: "Education", href: "#education" }],
+};
+
 const entries: Entry[] = [
-  {
-    title: "About Swaraj", href: "#portfolio",
-    text: `${profile.name} is a ${profile.role} studying Artificial Intelligence and Data Science at ${education.school}.`,
-    terms: ["swaraj", "pendhare", "about", "bio", "who", "background", "introduce"],
-  },
-  {
-    title: "SkyLock", href: featuredProject.githubUrl,
-    text: `${featuredProject.summary} The stack includes ${featuredProject.areas.join(", ")}.`,
-    terms: ["skylock", "storage", "upload", "uploads", "chunk", "chunked", "folders", "filechannel", "file sharing", "self-hosted", "jwt"],
-  },
+  about,
   {
     title: "Selected projects", href: "#projects",
-    text: `The portfolio features ${[featuredProject.name, ...profile.projects.map((project) => project.name)].join(", ")}.`,
-    terms: ["projects", "portfolio", "built", "work samples", "side projects"],
+    text: `Swaraj’s portfolio includes ${projects.map(({ name, categories, pitch }) => `${name} (${categories.join(" and ")}) — ${pitch}`).join(" ")}`,
+    terms: ["projects", "portfolio", "work samples", "side projects", "project list", "built"],
   },
-  ...profile.projects.map((project): Entry => ({
-    title: project.name, href: project.githubUrl,
-    text: `${project.summary} The stack includes ${project.areas.join(", ")}.`,
-    terms: [project.name, ...project.name.split(" ").filter((word) => word.length > 4), ...project.areas, ...(project.name === "HerSafeZone" ? ["sos", "personal safety", "location sharing"] : ["off-road", "terrain", "segmentation"])],
-  })),
+  ...projects.map((project): Entry => {
+    const summary = `${project.summary} ${project.contribution} The stack includes ${project.stack.join(", ")}.`;
+    const aliases = projectTerms[project.slug] ?? [];
+    return {
+      title: `${project.name} case study`, href: `/projects/${project.slug}`,
+      short: summary,
+      text: `${summary}\nArchitecture: ${project.architecture.map(({ title, text }) => `${title}: ${text}`).join(" ")}\nEngineering decisions: ${project.decisions.map(({ title, text }) => `${title}: ${text}`).join(" ")}`,
+      aliases: [project.name, project.slug, ...aliases.filter((term) => term.includes("1.1") || term.includes("chill") || term === "desertseg" || term === "ieee arcnae")],
+      terms: [project.name, ...aliases, ...project.categories, ...project.stack],
+      related: [{ title: `${project.name} repository`, href: project.githubUrl }, ...(project.teamSource ? [{ title: "Desert segmentation team write-up", href: project.teamSource }] : [])],
+    };
+  }),
   {
     title: "Velorithm internship", href: "#experience",
-    text: `Swaraj joined ${experience.employer} as a ${experience.title} in ${experience.started}. His work includes ${experience.details.join("; ")}.`,
-    terms: ["velorithm", "intern", "internship", "experience", "kitcheanao", "etl", "sqlc", "oauth", "migrations", "postgresql", "microservices", "backend work"],
+    text: `Swaraj completed a ${experience.length.toLowerCase()} as a ${experience.title} at ${experience.employer} from ${experience.dateRange}. The company issued completion and recommendation letters on ${experience.verifiedOn}. ${experience.companySummary}\n${experience.details.map((detail) => `• ${detail}`).join("\n")}`,
+    aliases: ["velorithm", "kitchenao", "kitcheanao"],
+    terms: ["velorithm", "intern", "internship", "experience", "kitchenao", "kitcheanao", "etl", "sqlc", "oauth", "migrations", "postgresql", "microservices", "recommendation letter", "completion letter", "backend work"],
+    related: [{ title: "Velorithm website", href: experience.website }, { title: "Velorithm on LinkedIn", href: experience.linkedin }],
   },
   {
     title: "Research Lab", href: research.githubUrl,
-    text: `${research.datasetTitle} contains ${research.summary.charAt(0).toLowerCase()}${research.summary.slice(1)} The work explores ${research.topics.join(", ")}.`,
+    text: `${research.summary} The work explores ${research.topics.join(", ")}. The repository identifies the masks as model-generated rather than hand-verified labels.`,
+    aliases: ["sar", "figshare"],
     terms: ["research", "sar", "optical", "remote sensing", "colorization", "segmentation", "masks", "dataset", "figshare", "doi", "segearth"],
+    related: [{ title: "Figshare research dataset", href: research.datasetDoi }],
   },
   {
     title: "Technical skills", href: "#skills",
-    text: `Swaraj lists ${profile.technologies.join(", ")} among his technologies.`,
+    text: `Swaraj’s toolbox includes ${profile.skillGroups.map(({ title, items }) => `${title.toLowerCase()} (${items.join(", ")})`).join(", ")}.`,
     terms: ["skills", "technologies", "programming languages", "tech stack", "tools", "proficient", ...profile.technologies],
   },
   {
@@ -48,43 +70,46 @@ const entries: Entry[] = [
   },
   {
     title: "Achievements and certificates", href: "#achievements",
-    text: `His résumé lists ${profile.achievements.join(", ")}. Certificates include ${profile.certificates.join("; ")}.`,
-    terms: ["achievements", "certificate", "certificates", "certification", "hackathon", "finalist", "runner-up", "nvidia", "oracle", "aws academy", "spit"],
+    text: `Hackathons include ${profile.achievements.join(", ")}.\n${profile.certificates.map(({ title, issuer, date, detail }) => `• ${title} — ${issuer}, ${date}. ${detail}.`).join("\n")}`,
+    aliases: ["nvidia", "oracle academy", "aws academy", "spit"],
+    terms: ["achievements", "certificate", "certificates", "certification", "hackathon", "finalist", "runner-up", "nvidia", "oracle", "oracle academy", "aws academy", "spit", "database design", "database programming", "exam"],
   },
   {
-    title: "Public profiles", href: "#contact",
-    text: "Swaraj links to his GitHub and LinkedIn through the portfolio’s Contact section.",
-    terms: ["contact", "reach", "linkedin", "github", "hire", "connect", "public profiles"],
+    title: "Contact options", href: "#contact",
+    text: "The portfolio’s Contact section has email, phone, LinkedIn, and GitHub links for reaching Swaraj.",
+    terms: ["contact", "reach", "linkedin", "github", "hire", "connect", "call", "phone", "email", "public profiles"],
+    related: [{ title: "Swaraj on LinkedIn", href: profile.linkedinUrl }, { title: "Swaraj on GitHub", href: profile.githubUrl }],
   },
 ];
 
 const normalize = (input: string) => ` ${input.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()} `;
-const exactTopics = [featuredProject.name, ...profile.projects.map((project) => project.name), "velorithm", "kitcheanao", "sar", "figshare"].map(normalize);
 
 export function findPortfolioEntries(question: string, previous = "") {
+  if (/\b(who is (swaraj|he)|tell me (all )?about swaraj|introduce (him|swaraj)|summarize (his|the) (background|portfolio)|everything about (him|swaraj))\b/i.test(question)) return [about];
+
   const current = normalize(question);
   const prior = normalize(previous);
-  const followUp = /\b(it|its|that|they|this|there|which stack|what stack|how about)\b/i.test(question);
+  const followUp = /\b(it|its|that|they|this|there|which stack|what stack|how about|tell me more|more detail|elaborate)\b/i.test(question);
   const ranked = entries.map((entry) => ({
     entry,
-    score: entry.terms.reduce((sum, term) => {
-      const normalized = normalize(term);
-      const exact = exactTopics.includes(normalized);
-      if (current.includes(normalized)) return sum + (exact ? 8 : normalized.trim().includes(" ") ? 4 : 2);
-      return sum + (followUp && exact && prior.includes(normalized) ? 5 : 0);
+    score: [...new Set(entry.terms.map(normalize))].reduce((sum, term) => {
+      const exact = entry.aliases?.some((alias) => normalize(alias) === term);
+      if (current.includes(term)) return sum + (exact ? 11 : term.trim().includes(" ") ? 4 : 2);
+      return sum + (followUp && exact && prior.includes(term) ? 6 : 0);
     }, 0),
   })).sort((a, b) => b.score - a.score);
 
   const highest = ranked[0]?.score ?? 0;
-  return ranked.filter(({ score }) => score > 0 && score >= highest * .55).slice(0, 3).map(({ entry }) => entry);
+  return ranked.filter(({ score }) => score > 0 && score >= highest * .48).slice(0, 4).map(({ entry }) => entry);
 }
 
-export function portfolioLookup(matches: Entry[]): PortfolioAnswer {
+export function portfolioLookup(matches: Entry[], question = ""): PortfolioAnswer {
+  const deep = /\b(architecture|pipeline|implementation|how does|technical|engineering decisions|internship|certificate)\b/i.test(question);
+  const sources = matches.flatMap(({ title, href, related }) => [{ title, href }, ...(related ?? [])]);
   return {
     mode: "lookup",
-    text: matches.length
-      ? matches.map(({ text }) => text).join("\n\n")
-      : "I don’t have that detail in Swaraj’s portfolio. Ask about SkyLock, his internship, research, skills, education, or achievements.",
-    sources: matches.map(({ title, href }) => ({ title, href })),
+    text: matches.length ? matches.map(({ text, short }) => deep ? text : short ?? text).join("\n\n")
+      : "I don’t have that detail in Swaraj’s portfolio. Ask about his background, a project by name, Velorithm, research, or his credentials.",
+    sources: [...new Map(sources.map((source) => [source.href, source])).values()],
   };
 }

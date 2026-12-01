@@ -7,9 +7,16 @@ export function ChairBase() {
       <g data-layer="chair-base">
         <path d="M0 97v86m0-2-58 14m58-14 58 14m-58-14v22m0-22-26 9m26-9 26 9" fill="none" stroke="#353d37" strokeWidth="8" strokeLinecap="round" />
         <path d="M0 142v36m1 6 53 13m-57-13-53 13" stroke="#657368" strokeWidth="2.5" strokeLinecap="round" />
-        <g data-layer="wheels" fill="#303936" stroke="#566157" strokeWidth="1.5">
-          <rect x="-68" y="193" width="16" height="12" rx="4" /><rect x="52" y="193" width="16" height="12" rx="4" />
-          <rect x="-7" y="201" width="14" height="12" rx="4" /><rect x="-32" y="188" width="12" height="9" rx="3" /><rect x="20" y="188" width="12" height="9" rx="3" />
+        <g data-layer="wheels">
+          {[[-60, 199, 1], [60, 199, 1], [0, 205, 1.15], [-26, 192, .73], [26, 192, .73]].map(([x, y, scale]) => (
+            <g key={x} transform={`translate(${x} ${y}) scale(${scale})`}>
+              <g className="caster-wheel">
+                <ellipse cx="-2.8" rx="9" ry="7.5" fill="#232526" stroke="#1e1e1d" strokeWidth="1.5" />
+                <ellipse cx="2.5" rx="7.4" ry="7.3" fill="#42423a" stroke="#b2b779" strokeWidth="1.45" />
+                <circle cx="2.5" r="2.6" fill="#2f302b" />
+              </g>
+            </g>
+          ))}
         </g>
       </g>
     </>
@@ -19,8 +26,9 @@ export function ChairBase() {
 export function ChairSeat() {
   return (
     <g data-layer="chair-seat">
-      <path d="M-59 62h118q18 0 18 17v16q0 11-15 13H-62q-15-2-15-13V79q0-17 18-17Z" fill="#35413b" stroke="#4e5b51" strokeWidth="3" />
-      <path d="M-60 101q31 6 60 6t60-6" fill="none" stroke="#68776a" strokeOpacity=".55" strokeWidth="2" />
+      <path d="M-60 61h118q20 0 24 20v13q0 11-17 16H-63q-19-5-19-16V81q0-20 22-20Z" fill="#393431" stroke="#252424" strokeWidth="3" />
+      <path d="M-62 97q34 6 64 6 33 0 66-7l2 6q-39 6-68 7-33 0-66-6z" fill="#594e46" />
+      <path d="M-64 80q17-9 34-7h63q21-1 31 8" fill="none" stroke="#a0a372" strokeOpacity=".76" strokeWidth="1.4" strokeDasharray="3 2" />
     </g>
   );
 }
@@ -41,9 +49,10 @@ export function ChairBackrest({ pose }: { pose: AvatarPose }) {
   const side = pose === "left" || pose === "right";
   return (
     <g data-layer="chair-backrest" transform={side ? "translate(-22 0) rotate(-6 0 45)" : undefined}>
-      <path d="M-61-47Q-59-70-36-71h72q23 1 25 24l-5 117H-56z" fill="#353f39" stroke="#53665a" strokeWidth="3" />
-      <path d="M-51-42q1-17 18-17h66q17 0 18 17l-4 97h-94z" fill="#46544a" />
-      <path d="M-54-31v58m108-58v58" opacity=".65" stroke="#7d8e7e" strokeWidth="2" strokeLinecap="round" />
+      <path d="M-48-88q8-18 35-18h27q31 1 38 22l11 38q2 12 11 23 14 24 3 45L61 73H-62l-13-51q-9-23 4-46 9-15 12-32z" fill="#302d2d" stroke="#252324" strokeWidth="4" />
+      <path d="M-42-83q9-16 28-16h32q20 1 28 13l10 39q3 16 13 27l-15 53-3 30H-49l-9-48-8-34q12-14 14-31z" fill="#4b423e" />
+      <path d="M-38-80q12-10 26-11h25q15 0 24 10l7 25-5 54-6 37h-69l-4-43-4-39z" fill="#282728" />
+      <path d="M-46-81q3 25-17 60-8 16-3 37l12 40m100-136q-2 24 14 54 11 19 8 39L56 56" fill="none" stroke="#a1a66f" strokeWidth="1.4" strokeDasharray="3 2.6" strokeLinecap="round" />
     </g>
   );
 }

@@ -96,3 +96,45 @@ No live model credentials were configured for this build. Desktop and mobile bro
 The scripted greeting, station gestures and dialogue, resume viewer, simulated terminal, and guided tour remain in later phases.
 
 Suggested commit message `feat(workshop): add chair travel and portfolio computer`
+
+## Phase 4 — reference-led artwork and direct interaction
+
+The seated portrait now has layered curls, a charcoal hoodie, accent-lit headphone cups, crossed legs, and a stitched gaming chair. The room opens briefly on the typing pose before showing the portrait on a first visit in the tab. Dragging the chair with a mouse or touch moves it along the front floor corridor. It can stay where released or settle at a nearby station. The dropdown was replaced with direct input, and the illustrated stations, Desk, and Skip movement continue to work with a keyboard.
+
+The wall has four original workshop jokes and two visible blank notes. The notes migration preserves existing edits and updates untouched defaults. Below the room, the archive has a section index, three illustrated project spreads, experience, research, a grouped toolbox, achievements, education, and contact. A public team write-up supports the contribution details for Desert Terrain Segmentation. [LinkedIn team write-up](https://www.linkedin.com/posts/nishant-gosavi-6b626a28b_machinelearning-deeplearning-computervision-activity-7432485717483606016-aSa-)
+
+Desktop Chrome verified free chair placement, snapping, retargeting, notebook history, blank note editing, and the archive index. Mobile Chrome verified touch dragging and opening the computer immediately after a drag. The 320 px layout had no page-width overflow.
+
+### Files changed
+
+- Illustration in `src/components/workshop/character/avatar-head.tsx`, `developer-avatar.tsx`, `lounge-pose.tsx`, `office-chair.tsx`, and `src/config/avatar.ts`
+- Direct input in `src/components/workshop/character/chair-grip.tsx`, `src/components/workshop/scene/chair-motion.ts`, `tap-activation.ts`, `workshop-tools.tsx`, and `src/components/workshop/objects/board-ink.tsx`
+- Sticky notes in `src/config/notes.ts`, `src/components/workshop/scene/workshop-context.tsx`, `src/components/workshop/objects/sticky-notes.tsx`, and `src/components/workshop/panels/workshop-dialog.tsx`
+- Archive in `src/app/portfolio.css`, `src/app/page.tsx`, `src/components/portfolio/portfolio-art.tsx`, `portfolio.tsx`, and `src/config/profile.ts`
+- Shared styling in `src/app/workshop-interactions.css` and `workshop-panels.css`
+
+Suggested commit message `feat(workshop): redraw the room character and add direct chair dragging`
+
+## Phase 5 — streaming computer chat and verification
+
+The computer streams answers through Groq, uses recent turns to resolve follow-ups, and attaches matching public sources from the résumé, GitHub, Figshare, or LinkedIn. It supports New chat, stopping an active response, keyboard submission, and conversation history for the current tab. Local lookup covers missing setup, provider errors, and questions the public portfolio does not answer.
+
+### Verification
+
+| Check | Result |
+| --- | --- |
+| `npm run build`, `npm run typecheck`, and whitespace check | Passed |
+| Live Groq request | Passed. A SkyLock question streamed 68 text chunks in one test and ended with the GitHub source link |
+| Desktop Chrome at 1440 × 900 | Passed. Verified the Groq answer, a LinkedIn-backed question, a follow-up, reopening the chat, resetting it, and an off-topic fallback |
+| Mobile Chrome at 390 × 844 and 320 × 740 | Passed. No page-width overflow or browser errors in the combined workshop and portfolio checks |
+| Public assets | The configured key was absent from the checked browser assets. `.env.local` is git-ignored |
+
+In one local desktop production run, Chromium reported 28,860 encoded document bytes and 303,574 encoded non-fetch asset bytes.
+
+### Files changed
+
+- Chat route and source lookup in `src/app/api/portfolio-answer/route.ts`, `src/lib/portfolio-answers.ts`, and `src/lib/read-lines.ts`
+- Chat client and styles in `src/components/workshop/panels/portfolio-chat.tsx`, `workshop-dialog.tsx`, and `src/app/workshop-panels.css`
+- Configuration and review notes in `.env.example`, `README.md`, `docs/DESIGN_SPEC.md`, `docs/IMPLEMENTATION_PLAN.md`, and `docs/PROGRESS.md`
+
+Suggested commit message `feat(workshop): stream sourced portfolio answers with Groq`

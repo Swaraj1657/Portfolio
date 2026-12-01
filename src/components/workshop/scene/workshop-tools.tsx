@@ -1,30 +1,28 @@
 "use client";
 
-import { stationEntries, stations, type StationId } from "../../../config/stations";
+import { stations } from "../../../config/stations";
+import { useTapActivation } from "./tap-activation";
 import { useWorkshop } from "./workshop-context";
 
 export function WorkshopTools() {
   const { chair, requestStation, setOverlay } = useWorkshop();
-  const visibleStation = chair.destination ?? chair.station;
-  const arrived = stations[chair.station];
-  const stationHref = chair.destination === null && "href" in arrived ? arrived.href : null;
+  const activate = useTapActivation();
+  const arrived = chair.station ? stations[chair.station] : null;
+  const stationHref = chair.destination === null && arrived && "href" in arrived ? arrived.href : null;
+  const status = chair.destination ? `Rolling to ${stations[chair.destination].label}` : arrived ? `At ${arrived.label}` : "On the workshop floor";
 
   return (
     <figcaption className="workshop-toolbar">
       <div className="workshop-station" aria-live="polite">
-        <span>{chair.destination ? "Rolling to " : "At "}{stations[visibleStation].label}</span>
+        <span>{status}</span>
         {stationHref && <a className="portfolio-text-link" href={stationHref}>View section</a>}
       </div>
       <div className="workshop-actions">
-        <label className="chair-select">
-          <span>Move chair</span>
-          <select value={visibleStation} onChange={(event) => requestStation(event.target.value as StationId)}>
-            {stationEntries.map(([id, station]) => <option key={id} value={id}>{station.label}</option>)}
-          </select>
-        </label>
-        {chair.destination && <button type="button" className="room-action" onClick={chair.skip}>Skip movement</button>}
-        <button type="button" className="room-action" onClick={() => requestStation("desk", true)}>Computer</button>
-        <button type="button" className="room-action" onClick={() => setOverlay({ kind: "notes", selection: null })}>Notes</button>
+        <span className="chair-instruction">Drag the chair or select a station</span>
+        {chair.destination && <button type="button" className="room-action" {...activate(chair.skip)}>Skip movement</button>}
+        <button type="button" className="room-action" {...activate(() => requestStation("desk"))}>Desk</button>
+        <button type="button" className="room-action" {...activate(() => requestStation("desk", "computer"))}>Computer</button>
+        <button type="button" className="room-action" {...activate(() => setOverlay({ kind: "notes", selection: null }))}>Notes</button>
       </div>
     </figcaption>
   );

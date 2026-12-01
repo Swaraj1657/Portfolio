@@ -1,8 +1,9 @@
 "use client";
 
-import { useId, useRef, useState, type MouseEvent, type PointerEvent } from "react";
+import { useId, useRef, useState, type PointerEvent } from "react";
 import { room } from "../../../config/scene";
 import { SceneButton } from "../scene/scene-control";
+import { useTapActivation } from "../scene/tap-activation";
 
 const [, , width, height] = room.fixtures.board;
 const drawingArea = { x: 15, y: 15, width: width - 30, height: height - 68 };
@@ -26,7 +27,7 @@ export function BoardInk() {
   const board = useRef<SVGGElement>(null);
   const draft = useRef<SVGPathElement>(null);
   const active = useRef<{ pointer: number; path: string; x: number; y: number } | null>(null);
-  const lastToolTouch = useRef<{ target: HTMLButtonElement; at: number } | null>(null);
+  const toolActivation = useTapActivation();
 
   function startStroke(event: PointerEvent<HTMLDivElement>) {
     if (active.current || event.button !== 0) return;
@@ -63,24 +64,6 @@ export function BoardInk() {
     if (active.current?.pointer !== event.pointerId) return;
     active.current = null;
     draft.current?.removeAttribute("d");
-  }
-
-  function toolActivation(action: () => void) {
-    return {
-      onPointerUp(event: PointerEvent<HTMLButtonElement>) {
-        if (event.pointerType !== "touch" || !event.currentTarget.contains(document.elementFromPoint(event.clientX, event.clientY))) return;
-
-        lastToolTouch.current = { target: event.currentTarget, at: event.timeStamp };
-        action();
-      },
-      onClick(event: MouseEvent<HTMLButtonElement>) {
-        const touch = lastToolTouch.current;
-        const fromTouch = "pointerType" in event.nativeEvent
-          ? event.nativeEvent.pointerType === "touch"
-          : touch?.target === event.currentTarget && event.timeStamp - touch.at < 750;
-        if (event.detail === 0 || !fromTouch) action();
-      },
-    };
   }
 
   return (

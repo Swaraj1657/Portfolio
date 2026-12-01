@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { profile } from "../../../config/profile";
+import { featuredProject } from "../../../config/projects";
 import { room } from "../../../config/scene";
 import { Fixture, FixtureLabel } from "../scene/fixture";
 import { SceneButton } from "../scene/scene-control";
@@ -92,7 +92,7 @@ const rackUnits = Array.from({ length: 6 }, (_, index) => 35 + index * 31);
 export function ServerRack() {
   return (
     <Fixture name="rack">
-      <FixtureLabel x={95} y={-17}>{profile.featuredProject.name.toUpperCase()}</FixtureLabel>
+      <FixtureLabel x={95} y={-17}>{featuredProject.name.toUpperCase()} PROJECT</FixtureLabel>
       <ellipse cx="98" cy="255" rx="110" ry="13" fill="#423f31" opacity=".17" />
       <rect x="13" y="241" width="18" height="16" rx="3" fill="#303936" />
       <rect x="163" y="241" width="18" height="16" rx="3" fill="#303936" />

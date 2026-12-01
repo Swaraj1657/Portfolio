@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { stickyNotes } from "../../../config/notes";
+import { ContactLinks } from "../../portfolio/contact-links";
 import { useWorkshop } from "../scene/workshop-context";
+import { useTapActivation } from "../scene/tap-activation";
 import { PortfolioChat } from "./portfolio-chat";
 
 function NoteEditor({ selection, onDone }: { selection: number | null; onDone: () => void }) {
@@ -35,7 +37,8 @@ function NoteEditor({ selection, onDone }: { selection: number | null; onDone: (
 }
 
 export function WorkshopDialog() {
-  const { overlay, setOverlay } = useWorkshop();
+  const { overlay, setOverlay, notes } = useWorkshop();
+  const activate = useTapActivation();
   const dialog = useRef<HTMLDialogElement>(null);
   const isOpen = overlay !== null;
 
@@ -49,17 +52,19 @@ export function WorkshopDialog() {
   function close() { dialog.current?.close(); }
 
   return (
-    <dialog ref={dialog} className="workshop-dialog" aria-labelledby="workshop-dialog-title" onClose={() => setOverlay(null)}>
+    <dialog ref={dialog} className="workshop-dialog" data-kind={overlay?.kind} aria-labelledby="workshop-dialog-title" onClose={() => setOverlay(null)}>
       {overlay && (
         <>
           <header className="workshop-dialog-header">
             <div>
-              <p className="portfolio-kicker">{overlay.kind === "computer" ? "Workshop computer" : "Workshop notes"}</p>
-              <h2 id="workshop-dialog-title">{overlay.kind === "computer" ? "Ask about Swaraj" : overlay.selection === null ? "Notebook" : "Edit sticky note"}</h2>
+              <p className="portfolio-kicker">{overlay.kind === "computer" ? "Workshop computer" : overlay.kind === "contact" ? "Workshop phone" : "Workshop notes"}</p>
+              <h2 id="workshop-dialog-title">{overlay.kind === "computer" ? "Ask about Swaraj" : overlay.kind === "contact" ? "Contact Swaraj" : overlay.selection === null ? "Notebook" : notes.sticky[overlay.selection]?.trim() ? "Edit sticky note" : "Write a sticky note"}</h2>
             </div>
-            <button className="room-action" type="button" onClick={close} aria-label="Close">Close</button>
+            <button className="room-action" type="button" aria-label="Close" {...activate(close)}>Close</button>
           </header>
-          {overlay.kind === "computer" ? <PortfolioChat close={close} /> : <NoteEditor key={overlay.selection ?? "notebook"} selection={overlay.selection} onDone={close} />}
+          {overlay.kind === "computer" && <PortfolioChat close={close} />}
+          {overlay.kind === "notes" && <NoteEditor key={overlay.selection ?? "notebook"} selection={overlay.selection} onDone={close} />}
+          {overlay.kind === "contact" && <div className="workshop-contact"><ContactLinks /></div>}
         </>
       )}
     </dialog>

@@ -4,9 +4,15 @@ Built. Broken. Rebuilt.
 
 Swaraj Pendhare’s illustrated developer portfolio opens in a front-facing workshop. Scroll below the room or use the Portfolio link to find Projects, Experience, Research, Skills, Education, and Contact.
 
-Select a station in the room or use **Move chair** to roll there. **Skip movement** jumps to the current destination. The monitor and **Computer** open the portfolio Q&A at the desk. **Notes** opens the notebook, and selecting a sticky note opens its editor. Notebook and sticky-note changes stay in the current browser.
+Grab the chair with a mouse or touch and slide it across the front of the room. It settles at a nearby station when you release it. Selecting the project rack, research display, toolbox, notebook, or trophies rolls the chair there and opens that part of the portfolio. **Desk** returns to the workstation, and **Skip movement** finishes the current trip. Click the chair without dragging to turn it.
+
+Click the mug for a coffee break, the phone for contact links, or the monitor for the portfolio chat. The whiteboard shows SkyLock’s upload architecture and still accepts sketches and typed notes. Use **Notes** for the notebook or select any wall note to write on it. Notebook and sticky-note changes stay in the current browser.
 
 Tap the window glass to cycle the sky and the latch to open the sash. Use **Draw** on the whiteboard to sketch or type a note, then **Done** to leave drawing mode. On narrow screens, swipe sideways to see either side of the desk.
+
+## Portfolio and source material
+
+Filter Projects by Spring Boot, Mobile development, AI & ML, or Developer tools. Each case study has its own page and lists the architecture, engineering decisions, repository, and any available demo. The internship dates and certificate summaries come from the supplied PDFs. The portfolio publishes summaries, while the original letters and certificates remain outside the public assets directory.
 
 ## Run locally
 
@@ -21,7 +27,9 @@ Open `http://localhost:3000`. Use `npm run typecheck` to check the source and `n
 
 ## Computer Q&A
 
-Portfolio lookup works with no setup. To enable model-written answers, copy `.env.example` to `.env.local`, add an `OPENAI_API_KEY` and `WORKSHOP_OPENAI_MODEL`, and restart the server. The server sends the visitor’s question and relevant public portfolio facts to the model. It sends neither the original résumé and photo nor browser notes. On a provider error or a busy server, published facts still power the local lookup. [OpenAI Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create/)
+The computer streams conversational answers from Groq and displays links to the public facts that support them. Follow-ups use the most recent turns, and **New chat** clears the current conversation. A tab keeps its completed conversation when the computer window closes.
+
+Set `GROQ_API_KEY` in the server’s environment or the git-ignored `.env.local` file. `WORKSHOP_GROQ_MODEL` optionally overrides the default `openai/gpt-oss-20b` model. Use the placeholders in `.env.example` when setting up a checkout. The app sends the question, a short conversation history, and relevant curated public facts to Groq. The original résumé and photo remain off the site, and saved browser notes are kept out of the chat context. The local portfolio lookup remains available without a key and during provider errors. [Groq text generation docs](https://console.groq.com/docs/text-chat)
 
 ## Project notes
 
