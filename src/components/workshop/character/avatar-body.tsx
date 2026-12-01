@@ -9,6 +9,7 @@ export function AvatarLegs({ pose }: { pose: AvatarPose }) {
         <path d="M24 191h55" stroke="#b5a891" strokeWidth="2.8" strokeLinecap="round" />
         <path data-layer="left-leg" d="M-32 73q22-10 46 1l52 17q13 5 12 18l-11 70-24 1 5-61-56-12q-21-4-24-18z" fill="var(--avatar-trousers)" stroke="#292626" strokeWidth="2.8" />
         <path d="M-17 79 61 101q8 4 6 16l-9 47-9 7 6-54-64-18z" fill="#564b46" opacity=".71" />
+        <path d="m-16 88 32 7-2 11-24-4z" fill="#48413d" stroke="#2c2927" strokeWidth="1.7" />
         <path d="m47 158 21 4-2 15-22 2z" fill="#45403b" stroke="#2c2927" strokeWidth="1.7" />
         <g data-layer="shoes">
           <path d="m45 175 20-1 6 11 22 5q6 2 6 9H41q-3-2-2-8z" fill="#4c463f" stroke="#2b2927" strokeWidth="2" />
@@ -28,9 +29,9 @@ export function AvatarLegs({ pose }: { pose: AvatarPose }) {
           <path d="M41 85q14 12 17 38l-3 43-10 4 2-43-12-32z" fill="#574f4a" />
           <path d="m38 171 24 1-2 11-21 1z" fill="#42403c" stroke="#292725" strokeWidth="1.5" />
           <g data-layer="shoes">
-            <path d="m39 181 21 1 15 5q11 3 12 10-1 5-9 6H40q-8 0-8-6 2-10 7-16z" fill="#423e3a" stroke="#262825" strokeWidth="2.2" />
-            <path d="M38 198q17 3 44 0" fill="none" stroke="#d3c5aa" strokeWidth="3" strokeLinecap="round" />
-            <path d="m59 187 8 2m-3 2 8 2" stroke="#a99c84" strokeWidth="1.7" strokeLinecap="round" />
+            <path d="m39 181 21 1q13 6 12 16-1 5-9 5H41q-12 0-10-6 0-9 8-16z" fill="#423e3a" stroke="#262825" strokeWidth="2.2" />
+            <path d="M35 197q18 5 34 0" fill="none" stroke="#d3c5aa" strokeWidth="3" strokeLinecap="round" />
+            <path d="m47 184 9 1 3 7-14-1z" fill="#a6ac6e" />
           </g>
         </g>
       ))}
@@ -48,6 +49,7 @@ export function AvatarHoodie({ pose, sipping = false }: { pose: AvatarPose; sipp
         <path d="M7-40q13 11 29 14l-12 6-24-7zM25 34q13 10 34 12l3 16-41-8z" fill="var(--avatar-hoodie-shadow)" />
         <path d="M-15-19q-25 6-27 28-2 23 10 39l22-11-4-28 8-15z" fill="#514842" stroke="#322c2a" strokeWidth="2.5" />
         <path d="M-33 12q9 3 11 17m47-43 11 19" fill="none" stroke="var(--avatar-hoodie-light)" strokeWidth="2" strokeLinecap="round" />
+        <path d="m48-5-3 3 3 3m7-8-3 9" fill="none" stroke="#a5b96c" strokeWidth="1.5" strokeLinecap="round" />
         {!sipping && (
           <g data-layer="left-forearm">
             <path d="M-26 34q9-6 19 4l39 14 22-4 5 12q-3 7-27 8L-11 61q-20-7-15-27z" fill="var(--avatar-hoodie)" stroke="#342d2a" strokeWidth="2.3" />

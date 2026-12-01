@@ -138,3 +138,53 @@ In one local desktop production run, Chromium reported 28,860 encoded document b
 - Configuration and review notes in `.env.example`, `README.md`, `docs/DESIGN_SPEC.md`, `docs/IMPLEMENTATION_PLAN.md`, and `docs/PROGRESS.md`
 
 Suggested commit message `feat(workshop): stream sourced portfolio answers with Groq`
+
+## Workshop artwork and credential previews
+
+The desktop room spans the available width with a small frame gutter. The seated character has a three-quarter lounge pose, separate front, rear and profile artwork, and planted feet before rolling. The **Hi!** control opens a short introduction with a wave. The developer loop chalkboard has a pointing gesture and accepts sketches and typed notes. The monitor’s sticky note opens the portfolio chat.
+
+Experience links to the Velorithm completion and recommendation letters. Achievements links to the supplied NVIDIA and Oracle Academy certificates. The viewers use full-size document images. The Velorithm previews omit the OpenSign envelope identifiers. The chatbot uses the same document titles and links in answers about experience and credentials.
+
+| Check | Result |
+| --- | --- |
+| Production build, type check, and whitespace check | Passed. Six project pages and five credential viewers were prerendered |
+| Desktop Chrome at 1530 × 724 | Verified the wide room, character angles, mouse drag, wave, headset, pointing, coffee, window states, lamp, animated clock, sketch tools, and sticky-note persistence |
+| Mobile Chrome at 390 × 844 and 320 × 740 | Verified touch dragging, reduced-motion greeting, section navigation, and document layouts with no page-width overflow |
+| Portfolio archive | Checked category filters, all case-study routes, the repository-linked demo configuration, and all five credential images |
+| Groq and source links | Verified streamed answers, project and document links, and the off-topic fallback. Checked 21 browser assets for the configured server key |
+
+## Full-room framing, sorting board, and chat formatting
+
+The desktop room fits the viewport height. The illustrated wall and floor extend across the frame and follow the window tint. The seated character rests both feet on the floor and tracks the numbers on the board during sorting.
+
+The board demonstrates bubble sort with a shuffled set of eight numbers. Visitors can run, pause, step, replay, and shuffle. Comparisons, swaps, and settled values have separate visual treatments. Draw and Clear work alongside the visualizer.
+
+The chat displays paragraphs, lists, headings, and tables with source links. Direct questions about Go, name, and college use the profile facts without waiting for Groq. The model prompt asks for a short answer and specific attribution to the evidence.
+
+| Check | Result |
+| --- | --- |
+| Desktop Chrome at 1530 × 738, 1440 × 900, 1920 × 650, and 1024 × 600 | Scene and toolbar fit. Checked the night backdrop and both shoes at rest |
+| Sorting | Verified comparison highlights, swapping, avatar pointing, pause and resume, sorted output, shuffle, and drawing alongside playback |
+| Chat | Verified the exact Go question, a follow-up, a live sourced Groq answer, and a saved table with headings and bullets |
+| Mobile Chrome at 390 × 844 | Verified tap controls, reduced motion, the answer table, and horizontal containment |
+
+## Furnished side walls and container deployment
+
+Wide screens have a pegboard and tool bench on the left, plus a lit reading nook on the right. The scene measures the side walls and fits the illustrations into the available space. Narrower desktop scenes use wall trim where it fits. Mobile visitors pan the central room.
+
+The root Dockerfile builds a standalone Next.js image on Node.js 22. The runtime serves the browser assets and public media as a non-root user. The build context excludes local environment files and original PDFs. The Vercel configuration selects the Container preset. The README records the port and runtime variables to set on the project.
+
+| Check | Result |
+| --- | --- |
+| Production build, type check, and whitespace check | Passed |
+| Browser review | Checked the furnished sides at 1530 × 738 and 1920 × 650, night lighting, desktop resizing, and mobile panning at 390 × 844 |
+| Docker build | Built `the-workshop:local` on Linux amd64 |
+| Container smoke test | Confirmed the runtime user, home, project and credential routes, public media, optimized image, CSS, and a live Groq response streamed from the container |
+
+Vercel project settings and deployment remain to be completed in Vercel.
+
+## Simpler workshop layout
+
+The added side furnishings were removed. On wider screens, the window and project rack move left and the trophy shelf, research display, phone, and toolbox move right. The chair’s stops and drag bounds follow the available space.
+
+The production build and the rebuilt `the-workshop:local` image passed. Chrome verified the desktop spacing at 1530 × 738, sunset, drag snapping to the project rack, chair placement after resizing, the research link, the telephone dialog, bubble sort, the computer, and mobile navigation at 390 × 844.

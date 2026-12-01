@@ -1,3 +1,4 @@
+import { certificates, internshipLetters } from "../config/credentials";
 import { profile } from "../config/profile";
 import { projects } from "../config/projects";
 
@@ -30,7 +31,8 @@ const entries: Entry[] = [
   {
     title: "Selected projects", href: "#projects",
     text: `Swaraj’s portfolio includes ${projects.map(({ name, categories, pitch }) => `${name} (${categories.join(" and ")}) — ${pitch}`).join(" ")}`,
-    terms: ["projects", "portfolio", "work samples", "side projects", "project list", "built"],
+    terms: ["projects", "portfolio", "work samples", "side projects", "project list", "built", "repos", "repositories", "what has he worked on"],
+    related: [{ title: "Swaraj’s GitHub repositories", href: `${profile.githubUrl}?tab=repositories` }],
   },
   ...projects.map((project): Entry => {
     const summary = `${project.summary} ${project.contribution} The stack includes ${project.stack.join(", ")}.`;
@@ -46,10 +48,10 @@ const entries: Entry[] = [
   }),
   {
     title: "Velorithm internship", href: "#experience",
-    text: `Swaraj completed a ${experience.length.toLowerCase()} as a ${experience.title} at ${experience.employer} from ${experience.dateRange}. The company issued completion and recommendation letters on ${experience.verifiedOn}. ${experience.companySummary}\n${experience.details.map((detail) => `• ${detail}`).join("\n")}`,
+    text: `Swaraj completed a ${experience.length.toLowerCase()} as a ${experience.title} at ${experience.employer} from ${experience.dateRange}. ${experience.companySummary}\n${experience.details.map((detail) => `• ${detail}`).join("\n")}`,
     aliases: ["velorithm", "kitchenao", "kitcheanao"],
-    terms: ["velorithm", "intern", "internship", "experience", "kitchenao", "kitcheanao", "etl", "sqlc", "oauth", "migrations", "postgresql", "microservices", "recommendation letter", "completion letter", "backend work"],
-    related: [{ title: "Velorithm website", href: experience.website }, { title: "Velorithm on LinkedIn", href: experience.linkedin }],
+    terms: ["velorithm", "intern", "internship", "experience", "kitchenao", "kitcheanao", "etl", "sqlc", "oauth", "migrations", "postgresql", "microservices", "recommendation letter", "completion letter", "backend work", "golang", "go language", "go programming", "go microservices"],
+    related: [...internshipLetters.map(({ title, slug }) => ({ title, href: `/credentials/${slug}` })), { title: "Velorithm website", href: experience.website }, { title: "Velorithm on LinkedIn", href: experience.linkedin }],
   },
   {
     title: "Research Lab", href: research.githubUrl,
@@ -61,18 +63,19 @@ const entries: Entry[] = [
   {
     title: "Technical skills", href: "#skills",
     text: `Swaraj’s toolbox includes ${profile.skillGroups.map(({ title, items }) => `${title.toLowerCase()} (${items.join(", ")})`).join(", ")}.`,
-    terms: ["skills", "technologies", "programming languages", "tech stack", "tools", "proficient", ...profile.technologies],
+    terms: ["skill", "skills", "technologies", "language", "languages", "frameworks", "tech stack", "tools", "proficient", ...profile.technologies],
   },
   {
     title: "Education", href: "#education",
     text: `Swaraj studies ${education.degree} at ${education.school} (${education.start}–${education.graduation}, expected).`,
-    terms: ["education", "degree", "study", "studies", "college", "university", "vesit", "graduation", "graduate", "2027"],
+    terms: ["education", "degree", "study", "studies", "studied", "studying", "student", "college", "university", "vesit", "graduation", "graduate", "2027"],
   },
   {
     title: "Achievements and certificates", href: "#achievements",
-    text: `Hackathons include ${profile.achievements.join(", ")}.\n${profile.certificates.map(({ title, issuer, date, detail }) => `• ${title} — ${issuer}, ${date}. ${detail}.`).join("\n")}`,
-    aliases: ["nvidia", "oracle academy", "aws academy", "spit"],
-    terms: ["achievements", "certificate", "certificates", "certification", "hackathon", "finalist", "runner-up", "nvidia", "oracle", "oracle academy", "aws academy", "spit", "database design", "database programming", "exam"],
+    text: `Hackathons include ${profile.achievements.join(", ")}.\n${certificates.map(({ title, issuer, date }) => `• ${title} — ${issuer}, ${date}.`).join("\n")}`,
+    aliases: ["nvidia", "oracle academy", "spit"],
+    terms: ["achievements", "certificate", "certificates", "certification", "hackathon", "finalist", "runner-up", "nvidia", "oracle", "oracle academy", "spit", "database design", "database programming"],
+    related: certificates.map(({ title, slug }) => ({ title, href: `/credentials/${slug}` })),
   },
   {
     title: "Contact options", href: "#contact",
@@ -84,8 +87,30 @@ const entries: Entry[] = [
 
 const normalize = (input: string) => ` ${input.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()} `;
 
+const goQuestion = /^(go|golang|go lang)$|\b(?:know(?:s)?|uses?|learned|writes?|code in|work(?:ed|s)? (?:with|in)|experience (?:with|in)|skills? (?:with|in)|how about|what about) (?:the )?(?:golang|go lang|go)\b(?=$| programming| language)/;
+
+export function quickPortfolioAnswer(question: string, previous = ""): PortfolioAnswer | undefined {
+  const topic = normalize(question).trim();
+  const goFollowUp = goQuestion.test(normalize(previous).trim()) && /^(?:where|when) did (?:swaraj|he|you) use it$/.test(topic);
+  if (goQuestion.test(topic) || goFollowUp) {
+    return {
+      mode: "lookup",
+      text: `${goFollowUp ? "" : "Yes. "}Swaraj used **Go (Golang)** during his backend internship at Velorithm (${experience.dateRange}). He built Go microservices and REST APIs for KitchenAO, including reusable OAuth integration.`,
+      sources: [{ title: "Velorithm internship", href: "#experience" }, { title: "Technical skills", href: "#skills" }],
+    };
+  }
+
+  if (/^(?:what is|what s) (?:his|your|swaraj s) (?:full )?name$/.test(topic)) {
+    return { mode: "lookup", text: `His name is **${profile.name}**.`, sources: [{ title: "About Swaraj", href: "#portfolio" }] };
+  }
+
+  if (/^where (?:does|did) (?:he|swaraj|swaraj pendhare) (?:study|go to (?:college|university))$/.test(topic)) {
+    return { mode: "lookup", text: `Swaraj studies **${education.degree}** at **${education.school}**. His expected graduation year is ${education.graduation}.`, sources: [{ title: "Education", href: "#education" }] };
+  }
+}
+
 export function findPortfolioEntries(question: string, previous = "") {
-  if (/\b(who is (swaraj|he)|tell me (all )?about swaraj|introduce (him|swaraj)|summarize (his|the) (background|portfolio)|everything about (him|swaraj))\b/i.test(question)) return [about];
+  if (/\b(who is (swaraj|he)|who['’]s swaraj|what does swaraj do|what is (his|your|swaraj['’]s) name|tell me (all )?about swaraj|introduce (him|swaraj)|summarize (his|the) (background|portfolio)|everything about (him|swaraj))\b/i.test(question)) return [about];
 
   const current = normalize(question);
   const prior = normalize(previous);

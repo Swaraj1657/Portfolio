@@ -4,7 +4,7 @@ import { useRef, type PointerEvent } from "react";
 import { useWorkshop } from "../scene/workshop-context";
 
 export function ChairGrip({ onTurn }: { onTurn: () => void }) {
-  const { chair, stopCoffee } = useWorkshop();
+  const { chair, stopCoffee, clearGesture } = useWorkshop();
   const gesture = useRef<{ pointer: number; screenX: number; sceneX: number; anchor: number | null } | null>(null);
   const suppressClick = useRef(false);
 
@@ -32,6 +32,7 @@ export function ChairGrip({ onTurn }: { onTurn: () => void }) {
     if (x === null) return;
     if (drag.anchor === null) {
       stopCoffee();
+      clearGesture();
       drag.anchor = chair.beginDrag();
     }
     suppressClick.current = true;

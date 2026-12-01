@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { priorStickyDefaults, stickyNotes } from "../../../config/notes";
+import type { AvatarGesture } from "../../../config/avatar";
 import type { StationId } from "../../../config/stations";
 import { useChairMotion } from "./chair-motion";
 
@@ -26,13 +27,17 @@ function useWorkshopState() {
   const [ready, setReady] = useState(false);
   const [sipping, setSipping] = useState(false);
   const [coffeeJoke, setCoffeeJoke] = useState("");
+  const [gesture, setGesture] = useState<AvatarGesture | null>(null);
+  const [boardFocus, setBoardFocus] = useState<number | null>(null);
   const coffeeCount = useRef(0);
   const coffeeStop = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const jokeStop = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const gestureStop = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => () => {
     clearTimeout(coffeeStop.current);
     clearTimeout(jokeStop.current);
+    clearTimeout(gestureStop.current);
   }, []);
 
   useEffect(() => {
@@ -69,6 +74,7 @@ function useWorkshopState() {
 
   function requestStation(station: StationId, action?: StationAction) {
     stopCoffee();
+    clearGesture();
     chair.travel(station, action ? () => {
       if (typeof action === "string") {
         setOverlay({ kind: action });
@@ -86,6 +92,7 @@ function useWorkshopState() {
   function sipCoffee() {
     if (sipping || chair.destination === "coffee") return;
     stopCoffee();
+    clearGesture();
     chair.travel("coffee", () => {
       const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
       const index = coffeeCount.current++ % coffeeJokes.length;
@@ -96,13 +103,30 @@ function useWorkshopState() {
     });
   }
 
+  function clearGesture() {
+    clearTimeout(gestureStop.current);
+    setGesture(null);
+  }
+
+  function playGesture(next: AvatarGesture) {
+    clearTimeout(gestureStop.current);
+    setGesture(next);
+    gestureStop.current = setTimeout(() => setGesture(null), 1800);
+  }
+
+  function showBoard(pointOnArrival = true) {
+    stopCoffee();
+    clearGesture();
+    chair.travel("board", pointOnArrival ? () => playGesture("point") : undefined);
+  }
+
   function saveNote(selection: number | null, value: string) {
     setNotes((previous) => selection === null
       ? { ...previous, notebook: value.slice(0, 2400) }
       : { ...previous, sticky: previous.sticky.map((note, index) => index === selection ? value.slice(0, 120) : note) });
   }
 
-  return { chair, viewportRef, overlay, setOverlay, notes, saveNote, requestStation, sipCoffee, sipping, coffeeJoke, stopCoffee };
+  return { chair, viewportRef, overlay, setOverlay, notes, saveNote, requestStation, sipCoffee, sipping, coffeeJoke, stopCoffee, gesture, playGesture, clearGesture, showBoard, boardFocus, setBoardFocus };
 }
 
 const WorkshopContext = createContext<ReturnType<typeof useWorkshopState> | null>(null);

@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { certificates, internshipLetters } from "../../config/credentials";
 import { profile } from "../../config/profile";
 import { AvatarHead } from "../workshop/character/avatar-head";
 import { ContactLinks } from "./contact-links";
@@ -57,7 +59,11 @@ export function Portfolio() {
               <div>
                 <h4>What I worked on</h4>
                 <ul className="work-list">{experience.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
-                <p className="experience-evidence">Internship completion and recommendation letters issued {experience.verifiedOn}.</p>
+                <ul className="experience-links experience-documents" aria-label="Internship documents">
+                  {internshipLetters.map(({ title, slug }) => (
+                    <li key={slug}><Link className="portfolio-text-link" href={`/credentials/${slug}`}>{title}</Link></li>
+                  ))}
+                </ul>
                 <a className="experience-profile portfolio-text-link" href={profile.linkedinUrl}>
                   <svg className="experience-portrait" viewBox="-78 -228 156 180" width="30" height="30" aria-hidden="true">
                     <AvatarHead pose="front" light="#a5b780" />
@@ -96,8 +102,8 @@ export function Portfolio() {
             <div className="archive-section-heading"><h3 id="achievements-heading">Achievements</h3></div>
             <div className="archive-awards">
               <div><h4>Hackathons</h4><ul className="work-list">{profile.achievements.map((item) => <li key={item}>{item}</li>)}</ul></div>
-              <div><h4>Certificates</h4><ul className="archive-credentials">{profile.certificates.map((item) => (
-                <li key={item.title}><strong>{item.title}</strong><span>{item.issuer} · {item.date}</span><span>{item.detail}</span></li>
+              <div><h4>Certificates</h4><ul className="archive-credentials">{certificates.map((item) => (
+                <li key={item.slug}><Link className="portfolio-text-link" href={`/credentials/${item.slug}`}>{item.title}</Link><span>{item.issuer} · {item.date}</span></li>
               ))}</ul></div>
             </div>
           </section>

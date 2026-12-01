@@ -31,7 +31,7 @@ a:focus-visible, input:focus-visible, [tabindex]:focus-visible {
 }
 
 .workshop-shell {
-  width: min(calc(100% - 5.5rem), 1410px);
+  width: calc(100% - clamp(1rem, 2vw, 2rem));
 }
 
 .workshop-header {
@@ -146,23 +146,20 @@ a:focus-visible, input:focus-visible, [tabindex]:focus-visible {
   font-size: .87rem;
 }
 
-@media (min-width: 980px) and (min-height: 680px) {
-  .workshop-shell {
-    max-width: clamp(920px, calc((100svh - 8.6rem) * 12 / 7), 1410px);
+@media (min-width: 920px) {
+  .scene-art {
+    min-width: 0;
+    max-height: max(13rem, calc(100svh - 10rem));
   }
 }
 
-@media (max-width: 1002px) {
+@media (max-width: 919px) {
   .pan-hint {
     display: block;
   }
 }
 
 @media (max-width: 640px) {
-  .workshop-shell {
-    width: calc(100% - 2rem);
-  }
-
   .workshop-header {
     min-height: 4.8rem;
   }

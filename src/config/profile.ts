@@ -25,7 +25,6 @@ export const profile = {
     employer: "Velorithm Private Limited",
     dateRange: "1 April – 30 September 2026",
     length: "Six-month internship",
-    verifiedOn: "10 November 2026",
     logo: "/evidence/velorithm.png",
     website: "https://www.velorithm.com/",
     linkedin: "https://www.linkedin.com/company/velorithm",
@@ -48,11 +47,5 @@ export const profile = {
     "SPIT Hackathon 2026 finalist",
     "IEEE VESIT Hackathon finalist",
     "Clash-of-Coders DSA Hackathon first runner-up",
-  ],
-  certificates: [
-    { title: "Fundamentals of Deep Learning", issuer: "NVIDIA", date: "2 August 2025", detail: "Certificate of Competency" },
-    { title: "Database Design", issuer: "Oracle Academy through VESIT", date: "2025–26", detail: "76% on the final exam" },
-    { title: "Database Programming with SQL", issuer: "Oracle Academy through VESIT", date: "2025–26", detail: "86% on the final exam" },
-    { title: "Cloud Foundation and Developing", issuer: "AWS Academy", date: "March 2026", detail: "Listed on résumé" },
   ],
 } as const;

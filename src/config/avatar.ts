@@ -10,15 +10,16 @@ export type AvatarAppearance = {
 };
 
 export const avatarAppearance: AvatarAppearance = {
-  skin: "#c89469",
-  skinShadow: "#9e6147",
-  hair: "#282322",
-  hairDetail: "#654d43",
-  hoodie: "#514a47",
-  hoodieShadow: "#34302f",
-  hoodieLight: "#7c716b",
-  trousers: "#363333",
+  skin: "#c88d67",
+  skinShadow: "#8f543e",
+  hair: "#252020",
+  hairDetail: "#624b40",
+  hoodie: "#514945",
+  hoodieShadow: "#333130",
+  hoodieLight: "#72655e",
+  trousers: "#373433",
 };
 
-export const avatarPoses = ["back", "left", "front", "right"] as const;
+export const avatarPoses = ["back", "left", "front", "right", "lounge"] as const;
 export type AvatarPose = (typeof avatarPoses)[number];
+export type AvatarGesture = "wave" | "point" | "headset" | "thinking";

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { ChatEvent, ChatMessage, PortfolioAnswer } from "../../../lib/portfolio-answers";
 import { readLines } from "../../../lib/read-lines";
+import { AnswerText } from "./answer-text";
 
 const suggestions = [
   "Give me an overview of Swaraj’s work.",
@@ -136,13 +137,13 @@ export function PortfolioChat({ close }: { close: () => void }) {
             {turn.answer && (
               <div className="pc-answer">
                 <span className="pc-mode">{turn.answer.mode === "model" ? "Workshop guide · Groq" : "Portfolio lookup"}</span>
-                <p>{turn.answer.text}</p>
-                {turn.answer.sources.length > 0 && <ul aria-label="Answer sources">{turn.answer.sources.map((source) => (
+                <AnswerText text={turn.answer.text} />
+                {turn.answer.sources.length > 0 && <ul className="answer-sources" aria-label="Answer sources">{turn.answer.sources.map((source) => (
                   <li key={source.href}><a href={source.href} onClick={source.href.startsWith("#") ? close : undefined}>{source.title}</a></li>
                 ))}</ul>}
               </div>
             )}
-            {turn.draft && !turn.answer && <div className="pc-answer"><span className="pc-mode">Workshop guide</span><p>{turn.draft}</p></div>}
+            {turn.draft && !turn.answer && <div className="pc-answer"><span className="pc-mode">Workshop guide</span><AnswerText text={turn.draft} /></div>}
             {turn.message && <p className="pc-status">{turn.message}</p>}
             {pending && index === turns.length - 1 && !turn.answer && !turn.draft && <p className="pc-status">Looking through the portfolio…</p>}
           </div>

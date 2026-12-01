@@ -64,6 +64,12 @@ export function Monitor({ id }: { id: string }) {
       <path d="M18 17v139" stroke="#e2eacf" strokeOpacity=".7" />
       <path d="M138 171h67" stroke="#586357" strokeLinecap="round" />
       <circle cx="320" cy="171" r="2.6" fill="#a4bb86" />
+      <g className="computer-sticky" transform="translate(206 19) rotate(3 61 13)" pointerEvents="none">
+        <rect x="1" y="3" width="117" height="22" rx="2" fill="#435846" opacity=".23" />
+        <path d="M0 0h117v18l-6 5H0z" fill="#e4d6a5" />
+        <path d="M111 23v-5h6" fill="#c5b582" />
+        <text x="9" y="15">Ask me anything</text>
+      </g>
     </Fixture>
   );
 }

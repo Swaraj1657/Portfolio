@@ -1,25 +1,38 @@
 "use client";
 
-import { useLayoutEffect, type ReactNode } from "react";
+import { useEffectEvent, useLayoutEffect, type ReactNode } from "react";
+import { room } from "../../../config/scene";
 import { useWorkshop } from "./workshop-context";
 
 export function SceneViewport({ children }: { children: ReactNode }) {
-  const { viewportRef } = useWorkshop();
+  const { viewportRef, chair } = useWorkshop();
+  const updateChairLayout = useEffectEvent((spread: number) => chair.setRoomSpread(spread));
 
   useLayoutEffect(() => {
     const viewport = viewportRef.current;
-    if (!viewport) return;
+    const art = viewport?.querySelector<SVGSVGElement>(".scene-art");
+    if (!viewport || !art) return;
 
     let wasScrollable = false;
-    const centerOnOverflow = () => {
+    const sizeRoom = () => {
       const overflow = viewport.scrollWidth - viewport.clientWidth;
       if (overflow > 0 && !wasScrollable) viewport.scrollLeft = overflow / 2;
       wasScrollable = overflow > 0;
+
+      const { width, height } = art.getBoundingClientRect();
+      if (!height) return;
+
+      // The height-fitted SVG centers its viewBox and leaves equal wall space on either side.
+      const sideSpace = overflow > 0 ? 0 : Math.max(0, (width / height * room.height - room.width) / 2);
+      const spread = Math.round(sideSpace * .8);
+      viewport.style.setProperty("--station-spread", `${spread}px`);
+      updateChairLayout(spread);
     };
 
-    centerOnOverflow();
-    const observer = new ResizeObserver(centerOnOverflow);
+    sizeRoom();
+    const observer = new ResizeObserver(sizeRoom);
     observer.observe(viewport);
+    observer.observe(art);
 
     function syncVisibility() {
       viewport?.toggleAttribute("data-paused", document.hidden);

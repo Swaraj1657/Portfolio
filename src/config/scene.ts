@@ -30,4 +30,5 @@ export const room = {
   } satisfies Record<string, Fixture>,
 } as const;
 
+export const roomBackdrop = { x: -room.width * 2, width: room.width * 5 };
 export type FixtureName = keyof typeof room.fixtures;

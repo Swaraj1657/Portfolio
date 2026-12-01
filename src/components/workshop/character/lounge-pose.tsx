@@ -11,39 +11,31 @@ function Sneaker({ transform }: { transform: string }) {
   );
 }
 
-export function LoungingLegs() {
+export function LoungingLegs({ relaxed }: { relaxed: boolean }) {
   return (
-    <g data-layer="legs" data-stance="front">
+    <g data-layer="legs" data-stance={relaxed ? "lounge" : "front"}>
       <path data-layer="right-leg" d="M1 76q17-12 40-9 16 2 26 18l8 16q5 14-1 31l-10 53-24 1-3-54-15-23-16-13z" fill="var(--avatar-trousers)" stroke="#292627" strokeWidth="3" />
       <path d="M28 74q26 1 36 31 4 14-4 29l-5 31-11 5 4-44-15-21z" fill="#554e4b" />
       <path d="m42 171 24 2-1 14-25 1z" fill="#45403c" stroke="#2a2929" strokeWidth="2" />
       <path d="m44 185 18-1 3 8-19 4z" fill="var(--avatar-skin)" />
-      <Sneaker transform="translate(54 191) scale(.77) rotate(1)" />
+      <Sneaker transform="translate(52 190) scale(.76) rotate(2)" />
       <path data-layer="left-leg" d="M-51 69q28-7 45 9 9 12 2 29l-13 21-8 53-26 1-3-49-9-23q-6-24 12-41z" fill="#403a39" stroke="#292627" strokeWidth="3" />
       <path d="M-50 79q20-8 35 6 6 10-1 22l-14 18-8 33-7 4 2-36-13-22z" fill="#60544d" opacity=".85" />
       <path d="m-50 124 12 7-3 24-12-4z" fill="#48403b" stroke="#312c29" strokeWidth="1.7" />
       <path d="m-51 166 27 2-2 15-25 2z" fill="#46403b" stroke="#2b2926" strokeWidth="2" />
       <path d="m-48 182 19-1-1 11-19 3z" fill="var(--avatar-skin)" />
-      <Sneaker transform="translate(-42 191) scale(-.77 .77) rotate(2)" />
+      <Sneaker transform="translate(-41 190) scale(-.76 .76) rotate(2)" />
     </g>
   );
 }
 
-export function LoungingHoodie() {
+export function LoungingHoodie({ gesture }: { gesture: AvatarGesture | null }) {
   return (
     <g data-layer="hoodie">
       <g data-layer="right-upper-arm">
         <path d="M38-37q23-7 44 13l16 33q6 17-6 32-12 13-28 5L38 23z" fill="var(--avatar-hoodie)" stroke="#302c2a" strokeWidth="3" />
         <path d="m69-13 18 16 2 14-13-6-13-22zm8 42q11-3 18-14-1 15-10 24z" fill="var(--avatar-hoodie-light)" />
       </g>
-      <g data-layer="right-forearm">
-        <path d="M83 8q-2-10 2-22l7-37 13 2-1 49q0 9-8 13z" fill="var(--avatar-skin)" stroke="#704a36" strokeWidth="2" />
-        <path d="M92-42 89-1l6 5 5-48z" fill="#e4a979" />
-        <path d="M82 0q12 5 23 4l-1 13q-13 5-24-4z" fill="#49403c" stroke="#312b2a" strokeWidth="2" />
-        <path d="m90-42 15 3 1 8-17-2z" fill="#342f2e" />
-      </g>
-      <path data-layer="hand" d="m92-47-8-10-4-15-15-14q-6-6-2-8 3-2 8 1l18 9 11 13 3 17-2 9z" fill="var(--avatar-skin)" stroke="#744935" strokeWidth="2" />
-      <path d="m78-76 10 5 4 8m-2-14 7 6" fill="none" stroke="#936144" strokeWidth="1.5" strokeLinecap="round" />
       <g data-layer="torso">
         <path d="M-30-55q25 9 56-4l33 14 10 29-6 48 15 31q-12 23-38 26l-63-9-29-20-12-31 3-58z" fill="var(--avatar-hoodie)" stroke="#302c2a" strokeWidth="3" />
         <path d="M-38-50q-12 4-11 18l16 7 27 24-8-24 37 11-19 9 15 3 28-22 6-21q-21-7-28-21l-16 11-24 3z" fill="#6e625b" stroke="#37312e" strokeWidth="2.6" />
@@ -65,6 +57,39 @@ export function LoungingHoodie() {
         <path d="M-64 51q18-2 31 6l12 10 1 11-6-9-13-8-24-3z" fill="#e8ad77" />
         <path d="m-30 75 1 13m6-13 1 12" stroke="#986044" strokeWidth="1.5" strokeLinecap="round" />
       </g>
+      {gesture ? <GestureArm gesture={gesture} /> : (
+        <g data-layer="resting-forearm">
+          <path d="M94 23q6 13-2 25-14 8-34 4l-15-4 3-17 27 3z" fill="var(--avatar-hoodie)" stroke="#302c2a" strokeWidth="2.7" />
+          <path d="M92 27q-10 12-38 10l-1 7q18 4 39-4z" fill="var(--avatar-hoodie-light)" />
+          <path d="m53 35-12-7-12 9q-6 5-3 9l18 3 9-7z" fill="var(--avatar-skin)" stroke="#704a36" strokeWidth="2" />
+        <path d="m56 33-10-2-4 17 11 3z" fill="#423b38" stroke="#302b28" strokeWidth="1.8" />
+        <rect data-layer="watch" x="43" y="30" width="11" height="10" rx="2.4" fill="#242524" stroke="#777365" strokeWidth="1.3" transform="rotate(13 48 35)" />
+        </g>
+      )}
+    </g>
+  );
+}
+import type { AvatarGesture } from "../../../config/avatar";
+
+
+function GestureArm({ gesture }: { gesture: AvatarGesture }) {
+  const forearm = {
+    wave: "M84 31q-3-13 2-25l16-49 14 5-11 52q-2 13-11 21z",
+    point: "M83 32q-2-14 1-32l28-67 14 5-21 74q-3 14-11 23z",
+    headset: "M83 29q-7-11-14-32L43-67l13-8 33 61q10 13 10 32z",
+    thinking: "M86 29q-9-9-17-23L34-44l13-10 40 46q13 11 13 26z",
+  }[gesture];
+  const hand = {
+    wave: "M103-42l-7-14q-4-6-1-8 3-1 8 5l2-22q1-4 4-2l2 15 4-18q2-3 5-1l-1 21 7-15q3-3 5 0l-5 20 7-10q4-2 4 2l-10 21-12 11z",
+    point: "M112-67l-1-11 6-10 17-23q3-4 6-1 2 2 0 6l-12 22 6 1q2 2-1 9l-7 12z",
+    headset: "M43-65l-1-11-9-13q-3-4 1-6l9 8-3-11q0-5 4-5l8 13 6 13-3 8z",
+    thinking: "M34-42l-10-10-10-6q-4-4-1-6l11 4-12-11q-3-4 2-5l23 11 9 12z",
+  }[gesture];
+
+  return (
+    <g className="avatar-gesture-arm" data-layer="right-forearm">
+      <path d={forearm} fill="var(--avatar-hoodie)" stroke="#302c2a" strokeWidth="2.7" />
+      <path d={hand} className={gesture === "wave" ? "avatar-wave-hand" : undefined} fill="var(--avatar-skin)" stroke="#704a36" strokeWidth="2" strokeLinejoin="round" />
     </g>
   );
 }

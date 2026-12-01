@@ -127,7 +127,6 @@ export const projects: readonly PortfolioProject[] = [
   },
 ];
 
-export const featuredProject = projects[0];
 
 export function findProject(slug: string) {
   return projects.find((project) => project.slug === slug);

@@ -69,7 +69,7 @@ export function BoardInk() {
   return (
     <g ref={board} data-board-drawing={drawing}>
       <defs><clipPath id={clipId}><rect {...drawingArea} /></clipPath></defs>
-      <g clipPath={`url(#${clipId})`} fill="none" stroke="#934f42" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" pointerEvents="none">
+      <g clipPath={`url(#${clipId})`} fill="none" stroke="#eca994" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" pointerEvents="none">
         {strokes.map((stroke, index) => <path key={index} data-board-stroke="" d={stroke} />)}
         <path ref={draft} />
       </g>

@@ -4,7 +4,7 @@ import { gsap } from "gsap";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { avatarPoses, type AvatarPose } from "../../../config/avatar";
 import { room } from "../../../config/scene";
-import { frontTravelY, stationEntries, stations, type StationId } from "../../../config/stations";
+import { dragStations, frontTravelY, stations, stationX, type StationId } from "../../../config/stations";
 
 type ChairState = "typing" | "idle" | "turning" | "pushing" | "rolling" | "arriving" | "dragging";
 type Position = { x: number; y: number };
@@ -15,6 +15,7 @@ export function useChairMotion(viewport: RefObject<HTMLDivElement | null>) {
   const chairRef = useRef<SVGGElement>(null);
   const interacted = useRef(false);
   const position = useRef<Position>({ x: homeX, y: homeY });
+  const roomSpread = useRef(0);
   const active = useRef<{ destination: StationId; timeline: gsap.core.Timeline; complete: () => void; after?: () => void } | null>(null);
   const [station, setStation] = useState<StationId | null>("desk");
   const [destination, setDestination] = useState<StationId | null>(null);
@@ -24,6 +25,22 @@ export function useChairMotion(viewport: RefObject<HTMLDivElement | null>) {
   function moveChair(point: Position) {
     position.current = point;
     chairRef.current?.setAttribute("transform", `translate(${point.x - homeX} ${point.y - homeY})`);
+  }
+
+  function clampChairX(x: number) {
+    const inset = 116 - roomSpread.current;
+    return Math.max(inset, Math.min(room.width - inset, x));
+  }
+
+  function setRoomSpread(spread: number) {
+    if (roomSpread.current === spread) return;
+    roomSpread.current = spread;
+    if (active.current) return;
+    if (station) {
+      moveChair({ x: stationX(station, spread), y: stations[station].y });
+    } else {
+      moveChair({ ...position.current, x: clampChairX(position.current.x) });
+    }
   }
 
   function followCenter(x: number) {
@@ -45,12 +62,15 @@ export function useChairMotion(viewport: RefObject<HTMLDivElement | null>) {
     const start = position.current;
     const end = stations[next];
     const startingScroll = viewport.current?.scrollLeft ?? 0;
-    const dx = end.x - start.x;
+    const dx = stationX(next, roomSpread.current) - start.x;
     const distance = Math.hypot(dx, end.y - start.y);
+    const [boardX, , boardWidth] = room.fixtures.board;
+    const cameraX = (endX: number) => next === "board" ? boardX + boardWidth / 2 : endX;
 
     function arrive(callback?: () => void) {
-      moveChair(end);
-      if (viewport.current) viewport.current.scrollLeft = followCenter(end.x);
+      const endX = stationX(next, roomSpread.current);
+      moveChair({ x: endX, y: end.y });
+      if (viewport.current) viewport.current.scrollLeft = followCenter(cameraX(endX));
       setPose(end.pose);
       setMotion(next === "desk" ? "typing" : "idle");
       setStation(next);
@@ -88,10 +108,11 @@ export function useChairMotion(viewport: RefObject<HTMLDivElement | null>) {
         onUpdate: () => {
           const t = driver.progress;
           const inverse = 1 - t;
+          const endX = stationX(next, roomSpread.current);
           // Both Bézier control points stay in front of the desk's floor footprint.
           const y = inverse ** 3 * start.y + 3 * inverse * t * frontTravelY + t ** 3 * end.y;
-          moveChair({ x: start.x + dx * t, y });
-          if (viewport.current) viewport.current.scrollLeft = startingScroll + (followCenter(end.x) - startingScroll) * t;
+          moveChair({ x: start.x + (endX - start.x) * t, y });
+          if (viewport.current) viewport.current.scrollLeft = startingScroll + (followCenter(cameraX(endX)) - startingScroll) * t;
         },
       }, 0.28)
       .call(() => { setPose(end.pose); setMotion("arriving"); }, [], 0.28 + duration)
@@ -118,20 +139,19 @@ export function useChairMotion(viewport: RefObject<HTMLDivElement | null>) {
   }
 
   function dragTo(x: number) {
-    const clamped = Math.max(116, Math.min(room.width - 116, x));
+    const clamped = clampChairX(x);
     if (Math.abs(clamped - position.current.x) >= 1) setPose(clamped > position.current.x ? "right" : "left");
     moveChair({ x: clamped, y: frontTravelY });
   }
 
   function settleDrag() {
     const releaseX = position.current.x;
-    const closest = stationEntries.reduce((best, entry) => (
-      Math.abs(entry[1].x - releaseX) < Math.abs(best[1].x - releaseX) ? entry : best
-    ));
-    if (Math.abs(closest[1].x - releaseX) <= 47) {
-      travel(closest[0]);
+    const distanceTo = (station: StationId) => Math.abs(stationX(station, roomSpread.current) - releaseX);
+    const closest = dragStations.reduce((best, entry) => distanceTo(entry) < distanceTo(best) ? entry : best);
+    if (distanceTo(closest) <= 47) {
+      travel(closest);
     } else {
-      setPose("front");
+      setPose("lounge");
       setMotion("idle");
     }
   }
@@ -152,16 +172,11 @@ export function useChairMotion(viewport: RefObject<HTMLDivElement | null>) {
   }, []);
 
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem("workshop.portrait-seen")) return;
-    } catch { /* the first view still works without session storage */ }
-
     const timer = window.setTimeout(() => {
       if (interacted.current || document.hidden) return;
-      setPose("front");
+      setPose("lounge");
       setMotion("idle");
-      try { sessionStorage.setItem("workshop.portrait-seen", "1"); } catch { /* optional preference */ }
-    }, 1050);
+    }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 900);
 
     return () => window.clearTimeout(timer);
   }, []);
@@ -174,5 +189,13 @@ export function useChairMotion(viewport: RefObject<HTMLDivElement | null>) {
     setMotion(station === "desk" && next === "back" ? "typing" : "idle");
   }
 
-  return { chairRef, station, destination, motion, pose, travel, skip, swivel, beginDrag, dragTo, settleDrag };
+  function faceVisitor() {
+    if (active.current || motion === "dragging") return false;
+    interacted.current = true;
+    setPose("lounge");
+    setMotion("idle");
+    return true;
+  }
+
+  return { chairRef, station, destination, motion, pose, travel, skip, swivel, faceVisitor, beginDrag, dragTo, settleDrag, setRoomSpread };
 }

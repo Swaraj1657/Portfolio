@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useEffectEvent, useState, type CSSProperties } from "react";
 import { avatarAppearance, type AvatarAppearance } from "../../../config/avatar";
+import { profile } from "../../../config/profile";
 import { Fixture } from "../scene/fixture";
 import { SceneButton } from "../scene/scene-control";
 import { useWorkshop } from "../scene/workshop-context";
@@ -19,12 +20,16 @@ const headsetLights = [
 ] as const;
 
 export function DeveloperAvatar({ appearance = avatarAppearance }: { appearance?: AvatarAppearance }) {
-  const { chair, sipping, coffeeJoke, stopCoffee } = useWorkshop();
+  const { chair, sipping, coffeeJoke, stopCoffee, gesture, playGesture, clearGesture, boardFocus } = useWorkshop();
   const [lightIndex, setLightIndex] = useState(0);
-  const [hasTurned, setHasTurned] = useState(false);
+  const [showIntro, setShowIntro] = useState(false);
   const { pose, motion } = chair;
   const back = pose === "back";
-  const lounge = pose === "front";
+  const lounge = pose === "lounge";
+  const facingVisitor = pose === "front" || lounge;
+  const atRest = motion === "idle" || motion === "typing";
+  const demonstrating = boardFocus !== null && chair.station === "board" && pose === "front" && atRest;
+  const currentGesture = gesture ?? (demonstrating ? "point" : null);
   const light = headsetLights[lightIndex];
   const colors = {
     "--avatar-skin": appearance.skin,
@@ -35,20 +40,46 @@ export function DeveloperAvatar({ appearance = avatarAppearance }: { appearance?
     "--avatar-hoodie-shadow": appearance.hoodieShadow,
     "--avatar-hoodie-light": appearance.hoodieLight,
     "--avatar-trousers": appearance.trousers,
+    "--board-aim": demonstrating ? `${boardFocus}deg` : undefined,
   } as CSSProperties;
+
+  const think = useEffectEvent(() => {
+    if (!document.hidden && !gesture && !sipping && !showIntro) playGesture("thinking");
+  });
+
+  useEffect(() => {
+    if (!lounge || !atRest || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => think(), 18000);
+    return () => window.clearInterval(timer);
+  }, [lounge, atRest]);
+
+  useEffect(() => {
+    if (!lounge || !atRest) setShowIntro(false);
+  }, [lounge, atRest]);
+
+  function toggleIntro() {
+    if (showIntro) {
+      setShowIntro(false);
+      clearGesture();
+    } else if (chair.faceVisitor()) {
+      stopCoffee();
+      setShowIntro(true);
+      playGesture("wave");
+    }
+  }
 
   return (
     <Fixture name="avatar">
       <g ref={chair.chairRef} data-chair-root data-pose={pose} data-motion={motion} style={colors}>
         <ChairBase />
-        <g key={pose} className={hasTurned || motion === "turning" || motion === "arriving" ? "avatar-turn" : undefined}>
+        <g key={pose} className={motion === "typing" ? undefined : "avatar-turn"} data-gesture={currentGesture ?? undefined}>
           <g transform={pose === "left" ? "scale(-1 1)" : undefined}>
             {!back && <ChairBackrest pose={pose} />}
             <ChairSeat />
-            <g className="avatar-legs-motion">{lounge ? <LoungingLegs /> : <AvatarLegs pose={pose} />}</g>
+            <g className="avatar-legs-motion">{facingVisitor ? <LoungingLegs relaxed={lounge} /> : <AvatarLegs pose={pose} />}</g>
             <g className="avatar-upper-body">
-              {lounge ? <LoungingHoodie /> : <AvatarHoodie pose={pose} sipping={sipping} />}
-              <g transform={lounge ? "translate(2 -2) rotate(-3 0 -115)" : undefined}>
+              {facingVisitor ? <LoungingHoodie gesture={currentGesture} /> : <AvatarHoodie pose={pose} sipping={sipping} />}
+              <g transform="translate(0 -55) scale(.82) translate(0 55)">
                 <AvatarHead pose={pose} light={light.color} />
               </g>
             </g>
@@ -57,14 +88,32 @@ export function DeveloperAvatar({ appearance = avatarAppearance }: { appearance?
             {sipping && <CoffeeArm />}
           </g>
         </g>
-        <SceneButton label={`Headset lighting: ${light.name}`} onPress={() => setLightIndex((index) => (index + 1) % headsetLights.length)}>
-          <rect className="scene-hit" x="-66" y="-189" width="132" height="106" rx="30" />
+        <SceneButton label={`Headset lighting: ${light.name}`} onPress={() => {
+          if (!chair.faceVisitor()) return;
+          stopCoffee();
+          setShowIntro(false);
+          setLightIndex((index) => (index + 1) % headsetLights.length);
+          playGesture("headset");
+        }}>
+          <rect className="scene-hit" x="-54" y="-175" width="108" height="88" rx="29" />
         </SceneButton>
         <ChairGrip onTurn={() => {
           stopCoffee();
-          setHasTurned(true);
+          clearGesture();
+          setShowIntro(false);
           chair.swivel();
         }} />
+        {atRest && !sipping && <foreignObject x="-111" y="-112" width="46" height="34">
+          <button className="avatar-hi" type="button" aria-label="Hi, meet Swaraj" aria-expanded={showIntro && lounge} onClick={toggleIntro}>Hi!</button>
+        </foreignObject>}
+        {atRest && showIntro && lounge && !sipping && (
+          <foreignObject x="-116" y="-294" width="232" height="113" pointerEvents="none">
+            <div className="avatar-intro" role="status">
+              <strong>Hi, I’m {profile.name}.</strong>
+              <p>I study AI and Data Science at {profile.education.school} and build backend services with Go and Java. I also work on computer vision for satellite imagery.</p>
+            </div>
+          </foreignObject>
+        )}
         {coffeeJoke && <foreignObject x="-136" y="-285" width="272" height="57" pointerEvents="none"><p className="coffee-joke" role="status">{coffeeJoke}</p></foreignObject>}
       </g>
     </Fixture>

@@ -138,13 +138,13 @@
 .experience-brand h4 { margin: 0 0 .2rem; }
 .experience-summary { margin: .55rem 0; }
 .experience-links { display: flex; flex-wrap: wrap; gap: .3rem .8rem; }
-.experience-evidence { margin: .7rem 0; font-size: .86rem; color: #465543; }
+.experience-documents { margin-block: .8rem; padding: 0; list-style: none; }
 .experience-profile { display: inline-flex; align-items: center; gap: .45rem; }
 .experience-portrait {
-  --avatar-skin: #c89469;
-  --avatar-skin-shadow: #9e6147;
-  --avatar-hair: #282322;
-  --avatar-hair-detail: #654d43;
+  --avatar-skin: #c88d67;
+  --avatar-skin-shadow: #8f543e;
+  --avatar-hair: #252020;
+  --avatar-hair-detail: #624b40;
   flex: 0 0 1.875rem;
   border: 1px solid #a8ad95;
   border-radius: 50%;
@@ -170,6 +170,12 @@
 .archive-credentials li { display: grid; gap: .12rem; }
 .archive-credentials li + li { margin-top: .65rem; border-top: 1px solid #cfc19d; padding-top: .65rem; }
 .archive-credentials span { color: #565748; font-size: .87rem; }
+
+.credential-page { max-width: 62rem; margin-block: 1.5rem 3rem; }
+.credential-page header { margin-block: 1.25rem 1rem; }
+.credential-page h1 { margin: 0 0 .25rem; font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.08; font-weight: 740; }
+.credential-page header p { color: var(--secondary-ink); }
+.credential-page img { display: block; width: 100%; height: auto; margin-top: 1rem; border: 1px solid var(--line); border-radius: .5rem; background: #fff; }
 .archive-education { align-items: center; padding: .9rem 0; }
 .archive-education p { margin-top: .4rem; }
 
