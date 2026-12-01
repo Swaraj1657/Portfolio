@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import { avatarAppearance, avatarPoses, type AvatarAppearance } from "../../../config/avatar";
+import { avatarAppearance, type AvatarAppearance } from "../../../config/avatar";
 import { Fixture } from "../scene/fixture";
 import { SceneButton } from "../scene/scene-control";
+import { useWorkshop } from "../scene/workshop-context";
 import { AvatarHoodie, AvatarLegs } from "./avatar-body";
 import { AvatarHead } from "./avatar-head";
 import { ChairArmrests, ChairBackrest, ChairBase, ChairSeat } from "./office-chair";
@@ -16,10 +17,10 @@ const headsetLights = [
 ] as const;
 
 export function DeveloperAvatar({ appearance = avatarAppearance }: { appearance?: AvatarAppearance }) {
-  const [poseIndex, setPoseIndex] = useState(0);
+  const { chair } = useWorkshop();
   const [lightIndex, setLightIndex] = useState(0);
   const [hasTurned, setHasTurned] = useState(false);
-  const pose = avatarPoses[poseIndex];
+  const { pose, motion } = chair;
   const back = pose === "back";
   const light = headsetLights[lightIndex];
   const colors = {
@@ -35,13 +36,13 @@ export function DeveloperAvatar({ appearance = avatarAppearance }: { appearance?
 
   return (
     <Fixture name="avatar">
-      <g data-pose={pose} style={colors}>
+      <g ref={chair.chairRef} data-chair-root data-pose={pose} data-motion={motion} style={colors}>
         <ChairBase />
-        <g key={pose} className={hasTurned ? "avatar-turn" : undefined}>
+        <g key={pose} className={hasTurned || motion === "turning" || motion === "arriving" ? "avatar-turn" : undefined}>
           <g transform={pose === "left" ? "scale(-1 1)" : undefined}>
             {!back && <ChairBackrest pose={pose} />}
             <ChairSeat />
-            <AvatarLegs pose={pose} />
+            <g className="avatar-legs-motion"><AvatarLegs pose={pose} /></g>
             <g className="avatar-upper-body">
               <AvatarHoodie pose={pose} />
               <AvatarHead pose={pose} light={light.color} />
@@ -55,7 +56,7 @@ export function DeveloperAvatar({ appearance = avatarAppearance }: { appearance?
         </SceneButton>
         <SceneButton label="Swivel the chair" onPress={() => {
           setHasTurned(true);
-          setPoseIndex((index) => (index + 1) % avatarPoses.length);
+          chair.swivel();
         }}>
           <rect className="scene-hit" x="-83" y="26" width="166" height="113" rx="16" />
         </SceneButton>

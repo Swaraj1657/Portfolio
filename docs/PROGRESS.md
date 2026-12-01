@@ -62,3 +62,37 @@ The production browser checks reported no page or console errors. External links
 Phase 3 covers typing, coordinated chair travel, and floor routes. The scripted greeting, dialogue, station drawers, resume viewer, achievements content, terminal, and guided tour remain scheduled for later phases.
 
 Suggested commit message `feat(workshop): add interactive room and scroll-down portfolio`
+
+## Phase 3 — chair travel, portrait, notes, and computer
+
+The seated avatar and chair now roll together between eight floor anchors. The controller plays a turn, foot push, roll, and arrival, with cancellation from the current position. Pressing Skip movement or enabling reduced motion completes the active trip immediately. Mobile follows the selected station with a horizontal pan. The desk pose resumes typing on return.
+
+The supplied photo guided changes to the avatar’s illustrated hair, brows, jaw, and facial detail. The separate portfolio uses the room’s wood, paper, and sage colors. The project list, internship, research, and achievements use supported details from the supplied résumé and public repositories. [SkyLock](https://github.com/Swaraj1657/SkyLock) · [HerSafeZone](https://github.com/Swaraj1657/HerSafeZone) · [Desert Terrain Segmentation](https://github.com/pushpendar881/DesertSeg) · [SAR dataset repository](https://github.com/Swaraj1657/sar-optical-semantic-masks)
+
+Visitors can save a notebook entry, edit the four original sticky notes, or pin two more. These changes stay in the browser. The computer answers free-form portfolio questions, links to the supporting sections or repositories, and uses local lookup by default. The optional OpenAI connection uses the curated public facts as context.
+
+### Verification
+
+| Check | Result |
+| --- | --- |
+| `npm run build`, `npm run typecheck`, and whitespace check | Passed. Next.js prerendered `/` and registered the Q&A route |
+| Playwright with Chrome at 1440 × 900 | Passed. Checked sampled motion coordinates, chair and avatar grouping, mid-trip retargeting, skipping, live reduced-motion changes, questions and follow-ups, notes and new sticky pins after reload, and portfolio navigation |
+| Playwright with Chrome at 390 × 844 and 320 × 740 | Passed. Verified station panning, touch computer controls, a lookup answer, lamp and whiteboard, and no page-width overflow |
+| Configured model route with a mocked Responses API | Passed. Verified the request contained relevant public facts and the response preserved the source link |
+
+No live model credentials were configured for this build. Desktop and mobile browser checks reported no errors.
+
+### Files changed
+
+- Setup and instructions in `.env.example`, `.gitignore`, `package.json`, `package-lock.json`, `README.md`, `docs/DESIGN_SPEC.md`, `docs/IMPLEMENTATION_PLAN.md`, and `docs/PROGRESS.md`
+- App shell, styles, and Q&A endpoint in `src/app/page.tsx`, `globals.css`, `portfolio.css`, `workshop-interactions.css`, `workshop-panels.css`, and `api/portfolio-answer/route.ts`
+- Portfolio and public facts in `src/components/portfolio/portfolio.tsx`, `src/config/profile.ts`, and `src/lib/portfolio-answers.ts`
+- Avatar appearance and movement in `src/config/avatar.ts`, `src/config/stations.ts`, `src/components/workshop/character/avatar-head.tsx`, and `developer-avatar.tsx`
+- Workshop controls in `src/components/workshop/scene/chair-motion.ts`, `scene-viewport.tsx`, `station-link.tsx`, `workshop-context.tsx`, `workshop-scene.tsx`, and `workshop-tools.tsx`
+- Editable notes and computer panels in `src/config/notes.ts`, `src/components/workshop/objects/architecture-board.tsx`, `sticky-notes.tsx`, `workstation.tsx`, `src/components/workshop/panels/portfolio-chat.tsx`, and `workshop-dialog.tsx`
+
+### Pending review
+
+The scripted greeting, station gestures and dialogue, resume viewer, simulated terminal, and guided tour remain in later phases.
+
+Suggested commit message `feat(workshop): add chair travel and portfolio computer`

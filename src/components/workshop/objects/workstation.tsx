@@ -149,11 +149,11 @@ export function Workstation({ id }: { id: string }) {
     <g data-layer="workstation">
       <WoodenDesk />
       <DeskLamp />
-      <StationLink fixture="monitor" href="#projects" label="Browse projects"><Monitor id={id} /></StationLink>
+      <StationLink fixture="monitor" station="desk" href="#portfolio" label="Open workshop computer"><Monitor id={id} /></StationLink>
       <Keyboard />
       <Mouse />
       <ResumeFolder />
-      <StationLink fixture="notebook" href="#experience" label="Read about the internship"><Notebook /></StationLink>
+      <StationLink fixture="notebook" station="experience" href="#experience" label="Visit the internship notebook"><Notebook /></StationLink>
       <RubberDuck />
       <CoffeeMug />
     </g>

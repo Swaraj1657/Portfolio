@@ -19,6 +19,8 @@
   fill: #f2d79926;
 }
 
+.scene-link[data-station-selected="true"] > .scene-hit { stroke: #b39659; fill: #f0d59b14; }
+
 @media (hover: hover) {
   .scene-art :is(.scene-link, .scene-button):hover > .scene-hit {
     stroke: #a5854a;
@@ -94,6 +96,22 @@
   animation: avatar-turn 330ms ease-out both;
 }
 
+[data-motion="typing"] :is([data-layer="left-forearm"], [data-layer="right-forearm"], [data-layer="hand"]) {
+  animation: avatar-typing .82s ease-in-out infinite alternate;
+}
+
+[data-motion="typing"] [data-layer="right-forearm"] { animation-delay: -.38s; }
+[data-motion="pushing"] .avatar-legs-motion { animation: avatar-push .25s ease-out; }
+[data-motion="rolling"] [data-layer="wheels"] rect {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: avatar-wheel .52s linear infinite;
+}
+
+@keyframes avatar-typing { to { transform: translateY(2px); } }
+@keyframes avatar-push { 50% { transform: translateY(7px) scaleX(1.025); } }
+@keyframes avatar-wheel { to { transform: rotate(360deg); } }
+
 @keyframes avatar-turn {
   from { transform: scaleX(.85) translateY(-2px); }
   to { transform: scaleX(1) translateY(0); }
@@ -154,7 +172,9 @@
   animation-play-state: paused;
 }
 
+.scene-viewport[data-paused] [data-motion] * { animation-play-state: paused; }
+
 @media (prefers-reduced-motion: reduce) {
   .room-ambience, .window-sky-tone, .window-celestial, .window-sash, .lamp-beam, .monitor-halo { transition: none; }
-  .window-rain, .coffee-steam, .plant-flower, .avatar-turn { animation: none; }
+  .window-rain, .coffee-steam, .plant-flower, .avatar-turn, .scene-art [data-motion] * { animation: none; }
 }

@@ -40,28 +40,3 @@ export function ArchitectureBoard() {
     </Fixture>
   );
 }
-
-const notes = [
-  { x: 926, y: 368, angle: 6, color: "#e7d39a", lines: ["TODO: Remove", "this TODO."] },
-  { x: 968, y: 433, angle: -7, color: "#cad0af", lines: ["It works on", "my machine."] },
-  { x: 430, y: 365, angle: -5, color: "#dcc5a4", lines: ["Never deploy", "on Friday."] },
-  { x: 378, y: 441, angle: -4, color: "#ded7a9", lines: ["First make it work,", "then make it better."] },
-];
-
-export function StickyNotes() {
-  return (
-    <g data-layer="sticky-notes">
-      {notes.map(({ x, y, angle, color, lines }) => (
-        <g key={lines[0]} transform={`translate(${x} ${y}) rotate(${angle})`}>
-          <path d="M2 4h99v49l-11 9H2z" fill="#5e5345" opacity=".15" />
-          <path d="M0 0h99v49l-11 9H0z" fill={color} />
-          <path d="M88 58v-9h11" fill="#7a654c" opacity=".16" />
-          <path d="M2 8h95" stroke="#fff9df" strokeOpacity=".39" strokeWidth="5" />
-          <text x="7" y="25" className="note-text">
-            <tspan x="7">{lines[0]}</tspan><tspan x="7" dy="13">{lines[1]}</tspan>
-          </text>
-        </g>
-      ))}
-    </g>
-  );
-}

@@ -6,7 +6,7 @@ Each phase ends with its checks, a progress entry, and a review before the next 
 | --- | --- | --- |
 | 1 | Set up Next.js and illustrate the room, furniture, accessories, and seated silhouette | Type check, production build, wide and narrow viewport review |
 | 2 | Build the configurable avatar, headphones, and chair. Add the requested room controls and scroll-down portfolio | Review each pose, exercise the room controls with keyboard and touch, and verify section links |
-| 3 | Add idle animation, chair rotation, motion preferences, and floor routes | Check pose changes, navigation clearance, cancellation, and reduced motion |
+| 3 | Add typing, chair travel, and floor routes. Refine the portrait and portfolio from supplied references. Add editable notes and computer Q&A | Check path clearance, retargeting, reduced motion, source links, notes persistence, and answers |
 | 4 | Connect room objects to state, dialogue, and gestures | Test pointer and keyboard activation and repeated selections |
 | 5 | Create station-specific portfolio drawers and deep links | Verify accessible focus, navigation, supplied content, and clearly marked examples |
 | 6 | Expand ambient interactions with optional sound, character gestures, and small discoveries | Check each interaction, mute defaults, and background cleanup |

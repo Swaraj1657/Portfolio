@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./workshop-interactions.css";
 @import "./portfolio.css";
+@import "./workshop-panels.css";
 
 :root {
   color-scheme: light;
@@ -8,6 +9,12 @@
   --secondary-ink: #545d50;
   --line: #d3c8b3;
   --page: #f4f0e6;
+  --wall-paper: #e4e0d5;
+  --wood: #806046;
+  --charcoal: #303936;
+  --sage: #667b68;
+  --monitor-paper: #cedcbd;
+  --paper: #f4f1e7;
   --technical-font: "JetBrains Mono Variable", "Courier New", monospace;
 }
 
@@ -123,9 +130,13 @@ a:focus-visible, input:focus-visible, [tabindex]:focus-visible {
 }
 
 .note-text {
-  fill: #52472f;
-  font: italic 10px var(--font-geist-sans), sans-serif;
+  overflow: hidden;
+  color: #52472f;
+  font: italic 9.5px var(--font-geist-sans), sans-serif;
   font-weight: 560;
+  line-height: 11.5px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .pan-hint {
@@ -133,19 +144,6 @@ a:focus-visible, input:focus-visible, [tabindex]:focus-visible {
   margin: 0 0 .55rem;
   color: var(--secondary-ink);
   font-size: .87rem;
-}
-
-.workshop-caption {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: .35rem 1rem;
-  padding: .85rem .15rem 1.15rem;
-  font-size: .875rem;
-}
-
-.workshop-hint {
-  color: var(--secondary-ink);
 }
 
 @media (min-width: 980px) and (min-height: 680px) {

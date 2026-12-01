@@ -41,6 +41,7 @@ export function Portfolio() {
           <a href="#experience">Experience</a>
           <a href="#research">Research</a>
           <a href="#skills">Skills</a>
+          <a href="#achievements">Achievements</a>
           <a href="#education">Education</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -58,17 +59,29 @@ export function Portfolio() {
             </ul>
             <div className="portfolio-actions">
               <a className="portfolio-primary" href={featuredProject.liveUrl}>Open {featuredProject.name}</a>
-              <a className="portfolio-text-link" href={profile.githubUrl}>More on GitHub</a>
+              <a className="portfolio-text-link" href={featuredProject.githubUrl}>SkyLock on GitHub</a>
             </div>
           </div>
         </article>
+        <div className="project-list">
+          {profile.projects.map((project) => (
+            <article className="project-secondary" key={project.name}>
+              <h4>{project.name}</h4>
+              <p>{project.summary}</p>
+              <ul className="portfolio-tags" aria-label={`${project.name} technologies`}>
+                {project.areas.map((area) => <li key={area}>{area}</li>)}
+              </ul>
+              <a className="portfolio-text-link" href={project.githubUrl}>{project.name} repository</a>
+            </article>
+          ))}
+        </div>
       </section>
 
       <div className="portfolio-grid">
         <section id="experience" aria-labelledby="experience-heading">
           <h3 id="experience-heading">Experience</h3>
           <h4>{experience.employer}</h4>
-          <p>{experience.title}</p>
+          <p>{experience.title} <span className="portfolio-date">· Started {experience.started}</span></p>
           <ul className="work-list">
             {experience.details.map((detail) => <li key={detail}>{detail}</li>)}
           </ul>
@@ -77,8 +90,11 @@ export function Portfolio() {
         <section id="research" aria-labelledby="research-heading">
           <h3 id="research-heading">Research</h3>
           <h4>{research.datasetTitle}</h4>
-          <p>{research.topics.join(" · ")}</p>
-          <a className="portfolio-text-link" href={research.datasetDoi}>View the dataset</a>
+          <p>{research.summary}</p>
+          <div className="portfolio-actions research-links">
+            <a className="portfolio-text-link" href={research.datasetDoi}>View the dataset</a>
+            <a className="portfolio-text-link" href={research.githubUrl}>Research repository</a>
+          </div>
         </section>
 
         <section id="skills" aria-labelledby="skills-heading">
@@ -96,12 +112,29 @@ export function Portfolio() {
         </section>
       </div>
 
+      <section id="achievements" className="portfolio-honors" aria-labelledby="achievements-heading">
+        <h3 id="achievements-heading">Achievements</h3>
+        <div className="portfolio-grid">
+          <div>
+            <h4>Hackathons</h4>
+            <ul className="work-list">{profile.achievements.map((achievement) => <li key={achievement}>{achievement}</li>)}</ul>
+          </div>
+          <div>
+            <h4>Certificates</h4>
+            <ul className="work-list">{profile.certificates.map((certificate) => <li key={certificate}>{certificate}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+
       <section id="contact" className="portfolio-contact" aria-labelledby="contact-heading">
         <div>
           <h3 id="contact-heading">Contact</h3>
-          <p>Find me on GitHub.</p>
+          <p>Connect with me on GitHub or LinkedIn.</p>
         </div>
-        <a className="portfolio-primary" href={profile.githubUrl}>GitHub profile</a>
+        <div className="portfolio-actions research-links">
+          <a className="portfolio-text-link" href={profile.githubUrl}>GitHub profile</a>
+          <a className="portfolio-primary" href={profile.linkedinUrl}>LinkedIn profile</a>
+        </div>
       </section>
     </section>
   );

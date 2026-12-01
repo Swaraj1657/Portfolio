@@ -8,4 +8,8 @@ The page header carries the workshop name, tagline, and shortcuts to the portfol
 
 Room components share a typed map of local origins and nominal dimensions. Paint order runs from the room shell through wall fixtures and furniture to the foreground figure. The seated developer has separate back, front, and three-quarter geometry, plus a configurable palette. The opposite three-quarter turns share profile geometry. The chair, headset, and avatar remain grouped at the same floor anchor during an in-place swivel.
 
+The desk and the other stations use fixed floor anchors. Chair trips follow the clear corridor in front of the desk legs, with both wheels and character in the same moving SVG group. Selecting a new station while rolling starts from the current position. On narrow screens the viewport pans toward the destination. A reduced-motion preference or Skip movement selects the destination immediately.
+
 The glass cycles through five outdoor scenes while the window latch controls the sash independently. Sky changes tint the room and adjust the lamp and monitor glow. The lamp switches locally, the plant blooms on activation, the coffee emits steam, and the clock follows the visitor’s local time. The whiteboard drawing surface captures input in board coordinates while drawing is enabled. Its Clear control removes visitor marks and the typed note. Motion respects the visitor’s reduced-motion preference.
+
+The computer presents a portfolio Q&A grounded in the same public project and profile data used below the scene. A browser-local notebook and editable sticky notes use the room’s ivory, sage, and wood colors. The separate scroll-down portfolio uses the same palette and links to the public sources for the work.

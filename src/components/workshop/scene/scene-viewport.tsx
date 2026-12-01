@@ -1,9 +1,10 @@
 "use client";
 
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, type ReactNode } from "react";
+import { useWorkshop } from "./workshop-context";
 
 export function SceneViewport({ children }: { children: ReactNode }) {
-  const viewportRef = useRef<HTMLDivElement>(null);
+  const { viewportRef } = useWorkshop();
 
   useLayoutEffect(() => {
     const viewport = viewportRef.current;
@@ -30,7 +31,7 @@ export function SceneViewport({ children }: { children: ReactNode }) {
       observer.disconnect();
       document.removeEventListener("visibilitychange", syncVisibility);
     };
-  }, []);
+  }, [viewportRef]);
 
   return (
     <div className="scene-viewport" role="region" aria-label="Workshop illustration" tabIndex={0} ref={viewportRef}>

@@ -10,10 +10,10 @@ export type AvatarAppearance = {
 };
 
 export const avatarAppearance: AvatarAppearance = {
-  skin: "#c89e80",
-  skinShadow: "#ad8067",
-  hair: "#303632",
-  hairDetail: "#57544a",
+  skin: "#bf9475",
+  skinShadow: "#986d57",
+  hair: "#28272e",
+  hairDetail: "#4d494e",
   hoodie: "#587260",
   hoodieShadow: "#425d4e",
   hoodieLight: "#7b9279",

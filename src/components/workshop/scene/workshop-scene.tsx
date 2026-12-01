@@ -2,7 +2,8 @@ import { useId } from "react";
 import { room } from "../../../config/scene";
 import { profile } from "../../../config/profile";
 import { DeveloperAvatar } from "../character/developer-avatar";
-import { ArchitectureBoard, StickyNotes } from "../objects/architecture-board";
+import { ArchitectureBoard } from "../objects/architecture-board";
+import { StickyNotes } from "../objects/sticky-notes";
 import {
   SatelliteDisplay, SideShelf, SmallBookshelf, Telephone, Toolbox, TrekkingBackpack, TrophyShelf,
 } from "../objects/right-wall";
@@ -38,13 +39,13 @@ export function WorkshopScene() {
       <WallClock />
       <ArchitectureBoard />
       <StickyNotes />
-      <TrophyShelf />
-      <StationLink fixture="satellite" href="#research" label="Read about the research lab"><SatelliteDisplay /></StationLink>
+      <StationLink fixture="trophies" station="achievements" href="#achievements" label="Visit the trophy shelf"><TrophyShelf /></StationLink>
+      <StationLink fixture="satellite" station="research" href="#research" label="Visit the research lab"><SatelliteDisplay /></StationLink>
       <SideShelf />
-      <StationLink fixture="telephone" href="#contact" label="Contact"><Telephone /></StationLink>
-      <StationLink fixture="rack" href="#projects" label="View the SkyLock project"><ServerRack /></StationLink>
+      <StationLink fixture="telephone" station="contact" href="#contact" label="Visit the telephone"><Telephone /></StationLink>
+      <StationLink fixture="rack" station="rack" href="#projects" label="Visit the SkyLock rack"><ServerRack /></StationLink>
       <Plant />
-      <StationLink fixture="toolbox" href="#skills" label="View technical skills"><Toolbox /></StationLink>
+      <StationLink fixture="toolbox" station="skills" href="#skills" label="Visit the toolbox"><Toolbox /></StationLink>
       <SmallBookshelf />
       <Workstation id={id} />
       <TrekkingBackpack />

@@ -2,6 +2,9 @@ import Image from "next/image";
 import { Portfolio } from "../components/portfolio/portfolio";
 import { SceneViewport } from "../components/workshop/scene/scene-viewport";
 import { WorkshopScene } from "../components/workshop/scene/workshop-scene";
+import { WorkshopProvider } from "../components/workshop/scene/workshop-context";
+import { WorkshopTools } from "../components/workshop/scene/workshop-tools";
+import { WorkshopDialog } from "../components/workshop/panels/workshop-dialog";
 import { profile } from "../config/profile";
 
 function GitHubMark() {
@@ -32,18 +35,18 @@ export default function Home() {
         </nav>
       </header>
       <main>
-        <figure aria-label="Workshop introduction" className="workshop-figure">
-          <p className="pan-hint">Swipe to explore the room.</p>
-          <div className="scene-frame">
-            <SceneViewport>
-              <WorkshopScene />
-            </SceneViewport>
-          </div>
-          <figcaption className="workshop-caption">
-            <span className="workshop-hint">Try the window, lamp, plant, or whiteboard.</span>
-            <a className="portfolio-text-link" href="#portfolio">View portfolio</a>
-          </figcaption>
-        </figure>
+        <WorkshopProvider>
+          <figure aria-label="Workshop introduction" className="workshop-figure">
+            <p className="pan-hint">Swipe to explore the room.</p>
+            <div className="scene-frame">
+              <SceneViewport>
+                <WorkshopScene />
+              </SceneViewport>
+            </div>
+            <WorkshopTools />
+          </figure>
+          <WorkshopDialog />
+        </WorkshopProvider>
         <Portfolio />
       </main>
     </div>
