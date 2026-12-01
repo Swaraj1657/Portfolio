@@ -19,7 +19,17 @@ export function SceneViewport({ children }: { children: ReactNode }) {
     centerOnOverflow();
     const observer = new ResizeObserver(centerOnOverflow);
     observer.observe(viewport);
-    return () => observer.disconnect();
+
+    function syncVisibility() {
+      viewport?.toggleAttribute("data-paused", document.hidden);
+    }
+
+    syncVisibility();
+    document.addEventListener("visibilitychange", syncVisibility);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", syncVisibility);
+    };
   }, []);
 
   return (

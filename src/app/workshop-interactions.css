@@ -1,0 +1,160 @@
+.scene-button, .scene-link {
+  cursor: pointer;
+}
+
+.scene-hit {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.scene-art :is(.scene-link, .scene-button):focus {
+  outline: none;
+}
+
+.scene-art :is(.scene-link, .scene-button):focus-visible > .scene-hit {
+  stroke: #82612f;
+  stroke-dasharray: 5 3;
+  fill: #f2d79926;
+}
+
+@media (hover: hover) {
+  .scene-art :is(.scene-link, .scene-button):hover > .scene-hit {
+    stroke: #a5854a;
+    fill: #f2d79916;
+  }
+}
+
+.room-ambience {
+  fill: #30495a;
+  opacity: 0;
+  transition: opacity 700ms ease, fill 700ms ease;
+}
+
+.scene-art:has([data-sky="sunset"]) .room-ambience { fill: #ad7754; opacity: .23; }
+.scene-art:has([data-sky="dawn"]) .room-ambience { fill: #cb9573; opacity: .12; }
+.scene-art:has([data-sky="rain"]) .room-ambience { fill: #64808a; opacity: .21; }
+.scene-art:has([data-sky="night"]) { --scene-label: #f0ebd7; }
+.scene-art:has([data-sky="night"]) .room-ambience { opacity: .64; }
+
+.window-sky-tone { transition: stop-color 700ms ease; }
+.window-celestial { transition: transform 680ms ease-in-out, opacity 520ms ease, fill 520ms ease; }
+
+.window-sash {
+  transform: translateX(15px);
+  transform-origin: 0 174px;
+  transition: transform 550ms ease-in-out;
+}
+
+.window-sash[data-open="true"] {
+  transform: translateX(13px) scaleX(.37) skewY(-15deg);
+}
+
+.window-rain {
+  animation: window-rain 1.15s linear infinite;
+}
+
+@keyframes window-rain {
+  to { stroke-dashoffset: -39; }
+}
+
+.lamp-beam {
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.lamp-beam[data-lit="true"] { opacity: .22; }
+.scene-art:has([data-sky="night"]) .lamp-beam[data-lit="true"] { opacity: .54; }
+
+.monitor-halo { opacity: .58; transition: opacity 600ms ease, filter 600ms ease; }
+.scene-art:has([data-sky="night"]) .monitor-halo { opacity: .8; filter: blur(3px); }
+
+.coffee-steam {
+  opacity: .45;
+  animation: coffee-steam 3.8s linear infinite;
+}
+
+.coffee-steam:nth-child(2) { animation-delay: -1.4s; }
+.coffee-steam:nth-child(3) { animation-delay: -2.7s; }
+
+@keyframes coffee-steam {
+  0% { opacity: 0; transform: translateY(5px); }
+  29% { opacity: .62; }
+  80%, 100% { opacity: 0; transform: translate(4px, -12px); }
+}
+
+.plant-flower { animation: plant-flower 460ms ease both; }
+@keyframes plant-flower {
+  from { opacity: 0; transform: scale(.35) rotate(-23deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.avatar-turn {
+  animation: avatar-turn 330ms ease-out both;
+}
+
+@keyframes avatar-turn {
+  from { transform: scaleX(.85) translateY(-2px); }
+  to { transform: scaleX(1) translateY(0); }
+}
+
+.board-drawing-surface {
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.board-tools {
+  display: grid;
+  grid-template-columns: 90px 98px;
+  gap: 8px;
+  height: 100%;
+}
+
+.board-tools button {
+  cursor: pointer;
+  touch-action: manipulation;
+  border: 1px solid #b9baa8;
+  border-radius: 5px;
+  color: #40594f;
+  background: #e4e3d5;
+  font: 680 12px var(--technical-font);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.board-tools button:is(:hover, [aria-pressed="true"]) {
+  border-color: #7b9279;
+  background: #d2ddca;
+}
+
+.board-tools button:focus-visible { outline: 2px solid #496445; outline-offset: -3px; }
+
+.board-note-text, .board-note-input {
+  font: 620 15px var(--font-geist-sans), Arial, sans-serif;
+  fill: #934f42;
+  color: #763d32;
+}
+
+.board-note-input {
+  display: block;
+  width: 100%;
+  height: 28px;
+  padding: 2px 5px;
+  border: 1px solid #968b72;
+  border-radius: 3px;
+  background: #f8f5e9;
+}
+
+.board-note-input:focus-visible { outline-offset: -1px; }
+
+.scene-viewport[data-paused] :is(.window-rain, .coffee-steam, .plant-flower, .avatar-turn) {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-ambience, .window-sky-tone, .window-celestial, .window-sash, .lamp-beam, .monitor-halo { transition: none; }
+  .window-rain, .coffee-steam, .plant-flower, .avatar-turn { animation: none; }
+}

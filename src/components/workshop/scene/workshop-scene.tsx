@@ -1,14 +1,16 @@
 import { useId } from "react";
 import { room } from "../../../config/scene";
 import { profile } from "../../../config/profile";
-import { SeatedSilhouette } from "../character/seated-silhouette";
+import { DeveloperAvatar } from "../character/developer-avatar";
 import { ArchitectureBoard, StickyNotes } from "../objects/architecture-board";
 import {
   SatelliteDisplay, SideShelf, SmallBookshelf, Telephone, Toolbox, TrekkingBackpack, TrophyShelf,
 } from "../objects/right-wall";
-import { Plant, ServerRack, WallClock, Window } from "../objects/window-wall";
+import { Plant, ServerRack, Window } from "../objects/window-wall";
+import { WallClock } from "../objects/wall-clock";
 import { Workstation } from "../objects/workstation";
 import { RoomBackground, WoodenFloor } from "./room-background";
+import { StationLink } from "./station-link";
 
 export function WorkshopScene() {
   const id = useId();
@@ -19,8 +21,9 @@ export function WorkshopScene() {
       viewBox={`0 0 ${room.width} ${room.height}`}
       width={room.width}
       height={room.height}
-      role="img"
-      aria-labelledby={`${id}-title ${id}-description`}
+      role="group"
+      aria-labelledby={`${id}-title`}
+      aria-describedby={`${id}-description`}
     >
       <title id={`${id}-title`}>{`${profile.name}'s workshop`}</title>
       <desc id={`${id}-description`}>
@@ -30,21 +33,22 @@ export function WorkshopScene() {
       </desc>
       <RoomBackground id={id} />
       <WoodenFloor id={id} />
+      <rect className="room-ambience" width={room.width} height={room.height} pointerEvents="none" />
       <Window id={id} />
       <WallClock />
       <ArchitectureBoard />
       <StickyNotes />
       <TrophyShelf />
-      <SatelliteDisplay />
+      <StationLink fixture="satellite" href="#research" label="Read about the research lab"><SatelliteDisplay /></StationLink>
       <SideShelf />
-      <Telephone />
-      <ServerRack />
+      <StationLink fixture="telephone" href="#contact" label="Contact"><Telephone /></StationLink>
+      <StationLink fixture="rack" href="#projects" label="View the SkyLock project"><ServerRack /></StationLink>
       <Plant />
-      <Toolbox />
+      <StationLink fixture="toolbox" href="#skills" label="View technical skills"><Toolbox /></StationLink>
       <SmallBookshelf />
       <Workstation id={id} />
       <TrekkingBackpack />
-      <SeatedSilhouette />
+      <DeveloperAvatar />
     </svg>
   );
 }

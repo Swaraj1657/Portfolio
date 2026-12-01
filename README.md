@@ -2,7 +2,9 @@
 
 Built. Broken. Rebuilt.
 
-Swaraj Pendhare’s illustrated developer portfolio. The Phase 1 review build focuses on the workshop room and its front-facing SVG composition. On a narrow screen, pan sideways to see the objects on either side of the desk.
+Swaraj Pendhare’s illustrated developer portfolio opens in a front-facing workshop. Scroll below the room or use the Portfolio link to find Projects, Experience, Research, Skills, Education, and Contact.
+
+In the room, tap the window glass to cycle the sky and the latch to open the sash. The lamp, plant, chair, and headset respond to clicks or keyboard activation. Use Draw on the whiteboard to sketch or type a note, then Done to leave drawing mode. On a narrow screen, swipe sideways to see either side of the desk.
 
 ## Run locally
 

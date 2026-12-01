@@ -1,5 +1,6 @@
 import { room } from "../../../config/scene";
 import { Fixture, FixtureLabel } from "../scene/fixture";
+import { BoardInk } from "./board-ink";
 
 const diagramNodes = [
   { x: 203, y: 41, label: "CLIENT" },
@@ -32,9 +33,10 @@ export function ArchitectureBoard() {
         <path d="M57 222h29" stroke="#49636a" />
         <path d="M94 222h22" stroke="#9a664f" />
       </g>
-      <rect x="456" y="217" width="40" height="9" rx="3" fill="#736f5c" />
+      <rect x="438" y="225" width="40" height="7" rx="3" fill="#736f5c" />
       <circle cx="17" cy="18" r="2.2" fill="#a7a391" />
       <circle cx="534" cy="18" r="2.2" fill="#a7a391" />
+      <BoardInk />
     </Fixture>
   );
 }

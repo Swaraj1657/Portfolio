@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "./workshop-interactions.css";
+@import "./portfolio.css";
 
 :root {
   color-scheme: light;
@@ -16,7 +18,7 @@ body {
   font-family: var(--font-geist-sans), Arial, sans-serif;
 }
 
-a:focus-visible, [tabindex]:focus-visible {
+a:focus-visible, input:focus-visible, [tabindex]:focus-visible {
   outline: 2px solid #496445;
   outline-offset: 4px;
 }
@@ -28,6 +30,26 @@ a:focus-visible, [tabindex]:focus-visible {
 .workshop-header {
   min-height: 5.35rem;
   gap: 1rem;
+}
+
+.workshop-navigation {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+.workshop-portfolio-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: .35rem;
+  font-size: .875rem;
+  font-weight: 640;
+}
+
+.workshop-portfolio-link:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 
 .wordmark {
@@ -89,7 +111,7 @@ a:focus-visible, [tabindex]:focus-visible {
 }
 
 .fixture-label {
-  fill: #4b594d;
+  fill: var(--scene-label, #4b594d);
   font: 620 15px var(--technical-font);
   letter-spacing: 1.7px;
 }
@@ -122,11 +144,7 @@ a:focus-visible, [tabindex]:focus-visible {
   font-size: .875rem;
 }
 
-.owner-name {
-  font-weight: 670;
-}
-
-.owner-role {
+.workshop-hint {
   color: var(--secondary-ink);
 }
 
@@ -157,5 +175,19 @@ a:focus-visible, [tabindex]:focus-visible {
 
   .github-link {
     padding-inline: .55rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .workshop-header { gap: .35rem; }
+  .workshop-navigation { gap: .25rem; }
+  .workshop-portfolio-link { padding-inline: .2rem; }
+  .github-link span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

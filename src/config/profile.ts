@@ -13,10 +13,24 @@ export const profile = {
     "MongoDB", "REST APIs", "Microservices", "JWT", "OAuth", "Git", "Docker",
   ],
   githubUrl: "https://github.com/Swaraj1657",
-  featuredProject: { name: "SkyLock", liveUrl: "https://skylock.dpdns.org" },
-  experience: { title: "Backend Developer Intern", employer: "Velorithm Private Limited" },
+  featuredProject: {
+    name: "SkyLock",
+    summary: "A personal cloud storage project focused on managing files, authenticating users, and sharing files.",
+    areas: ["Cloud storage", "Authentication", "File sharing"],
+    liveUrl: "https://skylock.dpdns.org",
+  },
+  experience: {
+    title: "Backend Developer Intern",
+    employer: "Velorithm Private Limited",
+    details: [
+      "Go microservices and reusable OAuth integration",
+      "PostgreSQL, SQLC, and database migrations",
+      "ETL pipelines and file handling",
+    ],
+  },
   research: {
     topics: ["SAR image colorization", "semantic segmentation", "remote sensing"],
+    datasetTitle: "SAR Optical Dataset with Semantic Masks",
     datasetDoi: "https://doi.org/10.6084/m9.figshare.34335066",
   },
 } as const;

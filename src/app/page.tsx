@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Portfolio } from "../components/portfolio/portfolio";
 import { SceneViewport } from "../components/workshop/scene/scene-viewport";
 import { WorkshopScene } from "../components/workshop/scene/workshop-scene";
 import { profile } from "../config/profile";
@@ -22,24 +23,28 @@ export default function Home() {
             <p className="tagline">{profile.tagline}</p>
           </div>
         </div>
-        <a className="github-link inline-flex items-center gap-2" href={profile.githubUrl}>
-          <GitHubMark />
-          GitHub
-        </a>
+        <nav className="workshop-navigation" aria-label="Main navigation">
+          <a className="workshop-portfolio-link" href="#portfolio">Portfolio</a>
+          <a className="github-link inline-flex items-center gap-2" href={profile.githubUrl}>
+            <GitHubMark />
+            <span>GitHub</span>
+          </a>
+        </nav>
       </header>
       <main>
-        <figure aria-labelledby="workshop-owner" className="workshop-figure">
+        <figure aria-label="Workshop introduction" className="workshop-figure">
           <p className="pan-hint">Swipe to explore the room.</p>
           <div className="scene-frame">
             <SceneViewport>
               <WorkshopScene />
             </SceneViewport>
           </div>
-          <figcaption className="workshop-caption" id="workshop-owner">
-            <span className="owner-name">{profile.name}</span>
-            <span className="owner-role">{profile.role}</span>
+          <figcaption className="workshop-caption">
+            <span className="workshop-hint">Try the window, lamp, plant, or whiteboard.</span>
+            <a className="portfolio-text-link" href="#portfolio">View portfolio</a>
           </figcaption>
         </figure>
+        <Portfolio />
       </main>
     </div>
   );
